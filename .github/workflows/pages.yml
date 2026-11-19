@@ -1,23 +1,18 @@
-# Deploy the built site to GitHub Pages (owner site: ittybittybites.github.io).
-# Requires: repository Settings → Pages → Build and deployment → Source: "GitHub Actions".
-# SITE_URL is the public base of the demo; change it (and astro.config.mjs) if the
-# domain changes (e.g. a custom domain later).
-name: Deploy to GitHub Pages
+# Build the private source, then publish ONLY the built output (dist/) to the
+# public demo repository (ITTYBITTYBITES/ITTYBITTYBITES.github.io).
+# Source code never leaves this private repo; the public repo holds static HTML/CSS/JS.
+name: Publish demo
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
+  group: publish-demo
   cancel-in-progress: true
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
     env:
       SITE_URL: https://ittybittybites.github.io/
@@ -31,16 +26,21 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run verify
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+
+      # Publish dist/ as the root of the public demo repo
+      - name: Publish built output to public demo repo
+        env:
+          SSH_KEY: ${{ secrets.PAGES_DEPLOY_KEY }}
+          KNOWN_HOSTS: ${{ secrets.PAGES_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+          cd dist
+          git init -q -b main
+          git config user.name "demo-publisher"
+          git config user.email "demo-publisher@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Demo build ${GITHUB_SHA::7} from private source"
+          git push --force git@github.com:ITTYBITTYBITES/ITTYBITTYBITES.github.io.git main

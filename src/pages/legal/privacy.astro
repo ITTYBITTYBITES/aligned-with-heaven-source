@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Privacy Policy', path: '/privacy-policy/' },
+    { name: 'Privacy Policy', path: '/legal/privacy/' },
   ]),
 ];
 ---
@@ -13,7 +13,7 @@ const jsonLd = [
 <BaseLayout
   title="Privacy Policy"
   description="Privacy policy for Aligned With Heaven Inc. — what this website does and does not collect."
-  path="/privacy-policy/"
+  path="/legal/privacy/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-3xl px-4 py-12 prose-content">

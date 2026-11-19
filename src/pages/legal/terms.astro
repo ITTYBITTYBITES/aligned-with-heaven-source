@@ -1,11 +1,11 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { breadcrumbJsonLd } from '../lib/jsonld';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', path: '/' },
-    { name: 'Terms and Conditions', path: '/terms-and-conditions/' },
+    { name: 'Terms and Conditions', path: '/legal/terms/' },
   ]),
 ];
 ---
@@ -13,7 +13,7 @@ const jsonLd = [
 <BaseLayout
   title="Terms and Conditions"
   description="Terms and conditions for this website — content use, outbound links, and disclaimers."
-  path="/terms-and-conditions/"
+  path="/legal/terms/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-3xl px-4 py-12 prose-content">
