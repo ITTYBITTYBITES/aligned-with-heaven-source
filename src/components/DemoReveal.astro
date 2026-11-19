@@ -1,0 +1,66 @@
+---
+interface Props {
+  brand?: 'organization' | 'book';
+}
+
+const { brand = 'organization' } = Astro.props;
+const isBook = brand === 'book';
+const title = isBook ? 'The Reality of Death: Are You Ready?' : 'Aligned With Heaven';
+const description = isBook
+  ? 'A dedicated book-site preview by Dr. Earle S. Gregory.'
+  : 'Explore the ministry website and its dedicated book site.';
+const logo = isBook ? '/images/legacy/rod-wordmark-banner.png' : '/images/legacy/awh-logo.jpg';
+const logoAlt = isBook ? 'The Reality of Death: Are You Ready? wordmark' : 'Aligned With Heaven Inc. logo';
+---
+
+<div
+  id="demo-reveal"
+  class:list={['demo-reveal', isBook && 'demo-reveal--book']}
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="demo-reveal-title"
+  aria-describedby="demo-reveal-description"
+  aria-hidden="true"
+>
+  <div class="demo-reveal__stage" aria-hidden="true">
+    <div class="demo-reveal__glow"></div>
+    <div class="demo-reveal__curtain demo-reveal__curtain--left"></div>
+    <div class="demo-reveal__curtain demo-reveal__curtain--right"></div>
+    <div class="demo-reveal__valance"></div>
+  </div>
+
+  <section class="demo-reveal__card">
+    <p class="demo-reveal__eyebrow">A first-look preview</p>
+    <div class="demo-reveal__brandmark">
+      <img src={logo} alt={logoAlt} width={isBook ? 420 : 96} height={isBook ? 128 : 96} />
+    </div>
+    <h1 id="demo-reveal-title">{title}</h1>
+    <p id="demo-reveal-description" class="demo-reveal__description">{description}</p>
+
+    <div class="demo-reveal__rule" aria-hidden="true"><span></span></div>
+
+    <form id="demo-reveal-form" class="demo-reveal__form" novalidate>
+      <label class="demo-reveal__field" for="demo-preview-username">
+        <span>Username</span>
+        <input id="demo-preview-username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required />
+      </label>
+      <label class="demo-reveal__field" for="demo-preview-password">
+        <span>Password</span>
+        <input id="demo-preview-password" type="password" autocomplete="off" required />
+      </label>
+      <button class="demo-reveal__submit" type="submit">
+        <span>Unveil the demo</span>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+          <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </form>
+
+    <p id="demo-reveal-feedback" class="demo-reveal__feedback" role="status" aria-live="polite">
+      Enter both fields and the curtains will open.
+    </p>
+    <p class="demo-reveal__note">
+      Any non-empty entries open this presentation. Nothing is sent or saved; this welcome screen is visual only, not password protection.
+    </p>
+  </section>
+</div>
