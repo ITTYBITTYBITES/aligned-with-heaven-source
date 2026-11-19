@@ -1,6 +1,8 @@
 /* Aligned With Heaven's warmer, more traditional presentation. These styles
    are loaded only by the ministry layout, not the dedicated book site. */
 .ministry-site {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Open Sans", Arial, sans-serif;
   --color-ink: #172139;
   --color-navy: #14233d;
   --color-royal: #304766;
@@ -15,7 +17,7 @@
   background: #fbf8ef;
   border-bottom: 1px solid #e5dcc7;
 }
-.ministry-header nav { font-family: Georgia, 'Times New Roman', serif; }
+.ministry-header nav { font-family: var(--font-sans); }
 .ministry-header .ministry-nav-active { color: #70551f; border-bottom: 2px solid #b59a55; }
 .ministry-hero {
   background: linear-gradient(155deg, #0e1b32 0%, #182a48 62%, #263958 100%);

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./typefaces.css";
 
 @theme {
   --color-ink: #10182b;
