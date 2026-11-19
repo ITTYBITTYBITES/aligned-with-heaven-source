@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../../lib/jsonld';
+
+const faqs = [
+  { q: 'I know I\u2019m getting older, but I\u2019m not sure I\u2019m ready to die.', a: 'I try not to think about it too much, but the reality is getting closer, and I don\u2019t feel prepared. The book meets you there, with practical steps and biblical clarity.' },
+  { q: 'I believe in God, but I don\u2019t know where I\u2019ll spend eternity.', a: 'You\u2019ve gone to church, you\u2019ve lived a decent life, but deep down you\u2019re not fully confident about heaven. The book offers a clear path to assurance through a personal relationship with Jesus.' },
+  { q: 'I don\u2019t want to leave a mess for my family.', a: 'There are things you should have in order, like a will or plans, but you keep putting it off. The book walks through practical preparation that relieves your family of the burden.' },
+  { q: 'I\u2019m afraid of what happens after death.', a: 'The unknown makes you uneasy, and you don\u2019t know what to expect when that moment comes. Biblical readiness replaces fear with confident peace.' },
+  { q: 'I\u2019ve been a Christian for years, but I feel unprepared spiritually.', a: 'You thought you understood everything, but now realize there\u2019s more to take seriously. The book invites you into a deeper, more intentional walk with God.' },
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Books', path: '/books/' },
+    { name: 'The Reality of Death: Are You Ready?', path: '/books/the-reality-of-death-are-you-ready/' },
+    { name: 'The Audience', path: '/books/the-reality-of-death-are-you-ready/audience/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="The Audience — The Reality of Death"
+  description="Who is The Reality of Death: Are You Ready? for? Common thoughts readers bring — and what they will learn by reading it."
+  path="/books/the-reality-of-death-are-you-ready/audience/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">The Audience</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Have any of these thoughts ever occurred to you?</h1>
+
+    <div class="mt-8 grid gap-4">
+      {faqs.map((item, i) => (
+        <div class="bg-white rounded-xl ring-1 ring-black/5 p-5 sm:p-6 flex gap-4">
+          <span class="font-serif text-2xl font-bold text-gold-deep">{i + 1}.</span>
+          <div>
+            <h2 class="font-semibold text-navy">{item.q}</h2>
+            <p class="mt-1 text-ink/85 leading-7">{item.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <section class="mt-12">
+      <h2 class="font-serif text-2xl font-bold text-navy">By reading this book, you will learn that:</h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {[
+          'Fear of death can be replaced with peace.',
+          'Uncertainty about eternity can become confident hope.',
+          'Putting things off only increases the burden.',
+          'A “good life” is not the same as a prepared life.',
+          'Regret can be replaced with reconciliation.',
+          'A passive faith can become an active, purposeful walk with God.',
+          'You can live fully when you are no longer afraid to die.',
+        ].map((line) => (
+          <li class="bg-sky/50 rounded-lg px-4 py-3 text-sm leading-6 ring-1 ring-royal/10">{line}</li>
+        ))}
+      </ul>
+    </section>
+
+    <figure class="mt-12 bg-white rounded-xl ring-1 ring-black/5 p-6 flex flex-col md:flex-row gap-6 items-center">
+      <img src="/images/legacy/rod-ideal-reader.png" alt="Illustration of the ideal reader of The Reality of Death: a full life, a career, a family, and quiet questions about eternity" width="500" height="400" loading="lazy" class="w-full max-w-sm rounded-lg object-contain" />
+      <figcaption class="text-ink/90 leading-7">
+        <span class="font-semibold text-navy">The ideal reader.</span> He (or she) has lived a full life, built a career, raised a family, and carries both gratitude and quiet questions about what comes next. He knows death is inevitable, yet he is unsure if everything is truly in order. He wants peace, clarity, and confidence — and this book meets him at that intersection, helping him prepare his heart, life, and legacy for eternity.
+      </figcaption>
+    </figure>
+
+    <p class="mt-10"><a class="inline-flex rounded-md bg-navy text-white font-semibold px-5 py-3 hover:bg-royal" href="/books/the-reality-of-death-are-you-ready/">Explore the book →</a></p>
+  </div>
+</BaseLayout>

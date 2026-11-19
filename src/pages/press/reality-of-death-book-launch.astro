@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, newsArticleJsonLd } from '../../lib/jsonld';
+import { site } from '../../data/site';
+
+// Canonical ASIN link — the legacy paste carried tracking tokens (ref/dib/qid…);
+// stripped here. Same ASIN (B0HQ14DXF8) as the previously verified ebook link.
+const amazonUrl = 'https://www.amazon.com/Reality-Death-Are-You-Ready-ebook/dp/B0HQ14DXF8';
+const published = new Date('2026-11-16T00:00:00-07:00');
+const modified = new Date('2026-11-18T00:00:00-07:00');
+const path = '/press/reality-of-death-book-launch/';
+
+const jsonLd = [
+  newsArticleJsonLd(
+    {
+      headline: 'New Book Confronts the Most Important Question Many Families Avoid',
+      description: 'During National Hospice and Palliative Care Month, Dr. Earle S. Gregory confronts one of life’s most avoided questions with practical end-of-life guidance and biblical insight into eternity.',
+      image: '/images/legacy/rod-book.webp',
+      datePublished: published,
+      dateModified: modified,
+    },
+    path
+  ),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Press & News', path: '/press/' },
+    { name: 'Book launch', path },
+  ]),
+];
+---
+
+<BaseLayout
+  title="New Book Confronts the Most Important Question Many Families Avoid"
+  description="For immediate release: educator and ministry leader Dr. Earle S. Gregory releases ‘The Reality of Death: Are You Ready?’ during National Hospice and Palliative Care Month."
+  path={path}
+  type="article"
+  publishedTime={published}
+  modifiedTime={modified}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <p class="uppercase tracking-[0.25em] text-gold-deep text-xs font-bold">For immediate release</p>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-3 leading-tight">New Book Confronts the Most Important Question Many Families Avoid</h1>
+    <p class="mt-4 text-lg italic text-ink/85 leading-7">During National Hospice and Palliative Care Month, Dr. Earle S. Gregory challenges readers to prepare not only for the end of life but for eternity.</p>
+
+    <p class="mt-6 text-sm font-semibold text-royal">Gilbert, AZ — November 16, 2026</p>
+
+    <a href="https://www.nphihealth.org/" target="_blank" rel="noopener noreferrer" class="mt-4 block bg-white rounded-xl ring-1 ring-black/5 p-4 sm:p-5 hover:ring-gold transition">
+      <img src="/images/legacy/hospice-2026-badge.png" alt="National Hospice + Palliative Care Month — November 2026" width="900" height="360" class="w-full h-auto max-w-2xl mx-auto" />
+      <span class="block text-center text-xs text-ink/60 mt-2">In recognition of National Hospice + Palliative Care Month — November 2026</span>
+    </a>
+
+    <div class="prose-content mt-6">
+      <p>Most people make plans for retirement, but how many are prepared for what happens after death? In his new book, <a class="text-royal underline" href={amazonUrl} rel="noopener noreferrer"><em>The Reality of Death: Are You Ready?</em></a> (Redemption Press, 2026), educator and ministry leader Dr. Earle S. Gregory confronts one of life’s most avoided questions, offering both practical end-of-life guidance and biblical insight into eternity. Released during National Hospice and Palliative Care Month, the book encourages readers to address important decisions before time runs out.</p>
+      <p>For those facing retirement, caring for aging loved ones, or quietly questioning their own mortality, Gregory offers a path from uncertainty toward preparation and peace. Drawing on his experience serving as an executor of wills and power of attorney, he addresses wills, financial affairs, end-of-life wishes, and ways to spare families unnecessary burdens. But his central message goes deeper: preparing for death also means examining one’s relationship with God, seeking forgiveness, resolving unfinished business, and finding assurance of eternal life through Jesus Christ.</p>
+      <p>One encounter helped bring that message into focus. While visiting a ninety-year-old man in rehabilitation, Gregory witnessed a conversation about the man’s end-of-life wishes. When Gregory’s wife subsequently asked where he believed he would go after death, the man’s answer was startling: “Someplace in between.”</p>
+      <p>For Gregory, that response exposed a troubling reality: People may prepare financially and medically for death while remaining uncertain about eternity. His desire is to help readers move beyond fear and avoidance, putting both their practical affairs and their spiritual lives in order while there is still time.</p>
+      <p><strong><em>The Reality of Death: Are You Ready?</em> releases in paperback November 17, 2026. The e-book will be available as a free <a class="text-royal underline" href={amazonUrl} rel="noopener noreferrer">Amazon</a> download through November 21, 2026.</strong></p>
+      <p>Dr. Earle S. Gregory is a seasoned educator, author, and ministry leader who came to faith in Christ at age sixty-seven. Now seventy-six, he draws on decades of professional experience, ministry involvement, and biblical study to encourage others to live intentionally, prepare wisely, and face eternity with confidence in Christ.</p>
+    </div>
+
+    <aside class="mt-8 bg-navy text-sky rounded-xl p-6">
+      <p class="uppercase tracking-widest text-gold text-xs font-semibold">Media contact</p>
+      <p class="mt-2 text-white font-serif text-xl">Dr. Earle S. Gregory</p>
+      <p class="mt-2 text-sm">Email: <a class="underline hover:text-gold" href={`mailto:${site.mediaEmail}`}>{site.mediaEmail}</a></p>
+      <p class="mt-1 text-sm">Website: <a class="underline hover:text-gold" href="https://therealityofdeath.com" rel="noopener">http://www.therealityofdeath.com</a> (redirects to this book’s page after the migration launch)</p>
+      <p class="mt-3 text-xs text-sky/80">For interviews, review copies, or speaking inquiries, please include your outlet, deadline, and intended angle.</p>
+      <a class="mt-4 inline-flex rounded-md bg-gold text-ink font-semibold px-5 py-3 hover:bg-gold-deep hover:text-white" href={amazonUrl} rel="noopener noreferrer">Get the book on Amazon →</a>
+    </aside>
+  </article>
+</BaseLayout>

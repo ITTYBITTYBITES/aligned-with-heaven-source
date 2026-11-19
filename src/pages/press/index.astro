@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Press & News', path: '/press/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Press & News"
+  description="Official press releases and media announcements from Aligned With Heaven Inc. and Dr. Earle S. Gregory."
+  path="/press/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Aligned With Heaven</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Press &amp; News</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink/90">Official statements and announcements. For interviews or review copies, use the media contact listed in each release.</p>
+
+    <article class="mt-8 bg-white rounded-xl ring-1 ring-black/5 shadow-sm p-6 sm:p-8">
+      <p class="text-xs uppercase tracking-widest text-royal/80">November 16, 2026 · Book launch</p>
+      <h2 class="font-serif text-2xl font-bold text-navy mt-2">New Book Confronts the Most Important Question Many Families Avoid</h2>
+      <p class="mt-2 text-ink/85 leading-7">During National Hospice and Palliative Care Month, Dr. Earle S. Gregory challenges readers to prepare not only for the end of life but for eternity. <em>The Reality of Death: Are You Ready?</em> releases in paperback November 17, 2026; the e-book is a free Amazon download through November 21, 2026.</p>
+      <a class="mt-4 inline-flex rounded-md bg-navy text-white font-semibold px-5 py-3 hover:bg-royal" href="/press/reality-of-death-book-launch/">Read the full press release →</a>
+    </article>
+  </div>
+</BaseLayout>

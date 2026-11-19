@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+const { product } = Astro.props;
+const d = product.data;
+const price = d.priceCents != null ? `$${(d.priceCents / 100).toFixed(2)}` : null;
+---
+
+<article class="bg-white rounded-xl shadow-sm ring-1 ring-black/5 overflow-hidden flex flex-col">
+  <a href={`/store/${product.id}/`} class="block">
+    <img src={d.image} alt={d.imageAlt} width="600" height="400" loading="lazy" class="w-full h-56 object-contain bg-sky p-4" />
+  </a>
+  <div class="p-5 flex flex-col gap-2 flex-1">
+    <h3 class="font-serif text-lg font-bold text-navy leading-snug">
+      <a href={`/store/${product.id}/`} class="hover:text-royal">{d.title}</a>
+    </h3>
+    <p class="text-sm text-ink/80 line-clamp-3">{d.description}</p>
+    {price && <p class="text-sm font-semibold text-royal">${price}{d.priceNote ? ` — ${d.priceNote}` : ''} <span class="font-normal text-ink/60">(price as listed on legacy site)</span></p>}
+    <div class="mt-auto pt-3 flex items-center justify-between gap-2">
+      <span class="text-xs uppercase tracking-wide text-royal/80">Store</span>
+      <a class="inline-flex items-center rounded-md bg-navy text-white text-sm font-semibold px-4 py-2 hover:bg-royal" href={`/store/${product.id}/`}>Details →</a>
+    </div>
+  </div>
+</article>

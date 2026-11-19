@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Books', path: '/books/' },
+    { name: 'The Reality of Death: Are You Ready?', path: '/books/the-reality-of-death-are-you-ready/' },
+    { name: 'Free Resource', path: '/books/the-reality-of-death-are-you-ready/free-resource/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Free Resource — Burial, Cremation, or Other Options"
+  description="Download the free guide: 'Burial, Cremation, or Other Options: What Do You Need to Know to Make the Right Decisions?' by Dr. Earle S. Gregory."
+  path="/books/the-reality-of-death-are-you-ready/free-resource/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Free resource</p>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">Burial, Cremation, or Other Options: What Do You Need to Know to Make the Right Decisions?</h1>
+    <p class="mt-4 leading-7 text-ink/90">A free guide from Dr. Earle S. Gregory to help you think through end-of-life and memorial decisions — practical information and biblical perspective, in one place.</p>
+
+    <div class="mt-8 rounded-xl border border-dashed border-gold-deep/60 bg-gold/10 p-5 text-sm leading-6 text-ink/90">
+      <p class="font-semibold text-navy">Form delivery is intentionally not wired in this demo.</p>
+      <p class="mt-1">The legacy site delivered this PDF behind a hosted form (WPForms + Constant Contact). To keep this build static and migration-safe, submissions are not stored anywhere. Before launch, connect one hosted provider — e.g. <strong>Formspree</strong>, <strong>Basin</strong>, <strong>Tally</strong>, or your existing <strong>Constant Contact</strong> signup embed — per the README (“Forms” section). No addresses or form endpoints have been invented.</p>
+    </div>
+
+    <form class="mt-6 grid gap-4 bg-white rounded-xl ring-1 ring-black/5 p-6" aria-describedby="form-note">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="grid gap-1 text-sm"><span class="font-semibold">First name</span><input name="firstName" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="given-name" /></label>
+        <label class="grid gap-1 text-sm"><span class="font-semibold">Last name</span><input name="lastName" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="family-name" /></label>
+      </div>
+      <label class="grid gap-1 text-sm"><span class="font-semibold">Email</span><input name="email" type="email" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="email" /></label>
+      <label class="grid gap-1 text-sm"><span class="font-semibold">Address (optional)</span><input name="address" class="rounded-md border border-royal/30 px-3 py-2" autocomplete="street-address" /></label>
+      <button type="submit" disabled class="rounded-md bg-navy/60 text-white font-semibold px-5 py-3 cursor-not-allowed" title="Enable after wiring a form provider — see README">Download the document (demo only — not connected)</button>
+      <p id="form-note" class="text-xs text-ink/60">A real privacy notice must be linked here before collecting any data. See <a class="text-royal underline" href="/privacy-policy/">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Terms and Conditions', path: '/terms-and-conditions/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Terms and Conditions"
+  description="Terms and conditions for alignedwithheaven.net — content use, outbound links, and disclaimers."
+  path="/terms-and-conditions/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 prose-content">
+    <h1 class="font-serif text-4xl font-bold text-navy">Terms and Conditions</h1>
+
+    <div class="rounded-xl border border-dashed border-gold-deep/60 bg-gold/10 p-5 text-sm leading-6 not-prose">
+      <p class="font-semibold text-navy">Placeholder — legal text pending owner review.</p>
+      <p class="mt-1">The legacy terms page was JavaScript-rendered and could not be extracted verbatim. This summary must be replaced with counsel-approved text before production launch.</p>
+    </div>
+
+    <h2>Content</h2>
+    <p>Content on this site is provided for general information and ministry purposes. It is not legal, financial, medical, or psychological advice.</p>
+
+    <h2>Outbound links</h2>
+    <p>Amazon, eBay and other third-party links are provided for convenience. We are not responsible for third-party content, pricing, fulfillment, or privacy practices.</p>
+
+    <h2>Intellectual property</h2>
+    <p>Book covers, text, and artwork are the property of their respective authors/Aligned With Heaven Inc. unless noted. You may not redistribute site content without permission, aside from normal personal, non-commercial use of linked materials.</p>
+
+    <h2>Limitation of liability</h2>
+    <p>The site is provided “as is” without warranties of any kind. Aligned With Heaven Inc. is not liable for damages arising from use of the site or reliance on its content.</p>
+
+    <p class="text-sm text-ink/60">Last updated: 2026-11-18 (migration placeholder)</p>
+  </div>
+</BaseLayout>

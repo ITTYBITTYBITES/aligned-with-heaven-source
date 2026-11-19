@@ -1,0 +1,243 @@
+# Pages CMS — editor configuration for the Aligned With Heaven demo.
+# Docs: https://pagescms.org/docs/configuration/
+#
+# Pages CMS reads this file from the repository ROOT, per repository and per
+# branch. Sign in at https://app.pagescms.org with the GitHub account that owns
+# the repo, select this repository, and the admin appears automatically.
+# See CMS.md for the full client walkthrough.
+#
+# SCOPE DISCIPLINE — this admin edits CONTENT ONLY. Code, layout, components,
+# redirects, build config and workflows stay agent/developer-owned.
+# The Zod schemas in src/content.config.ts remain the final publication gate;
+# "required" here only mirrors them in the browser.
+
+media:
+  input: public/images/legacy
+  output: /images/legacy
+  extensions: [png, jpg, jpeg, webp, svg, gif]
+  categories: [image]
+  rename: safe
+
+content:
+  # ── Books ────────────────────────────────────────────────────────────────
+  - name: books
+    label: Books
+    type: collection
+    path: src/content/books
+    format: yaml-frontmatter
+    view:
+      primary: title
+      sort: order
+      order: asc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+        description: "Shown in search results and on cards. Keep under ~300 characters."
+      - name: status
+        label: Publication status
+        type: select
+        required: true
+        description: "draft = hidden everywhere · published = live · archived = routed away (use _redirects for the URL)."
+        options:
+          values:
+            - { name: draft, label: Draft }
+            - { name: published, label: Published }
+            - { name: archived, label: Archived }
+      - name: publishedAt
+        type: date
+        required: true
+      - name: updatedAt
+        type: date
+        required: true
+      - name: legacyUrl
+        label: Legacy URL
+        type: string
+        readonly: true
+      - name: author
+        type: string
+      - name: cover
+        label: Cover image
+        type: image
+        required: true
+      - name: coverAlt
+        label: Cover alt text
+        type: string
+        required: true
+      - name: retailers
+        label: Retailers (outbound purchase links)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}"
+        fields:
+          - name: label
+            type: string
+            required: true
+          - name: url
+            type: string
+            required: true
+            pattern:
+              regex: "^https://"
+              message: "Only https:// links may be published."
+          - name: format
+            type: select
+            options:
+              values: [ebook, print, hardcover, audio, other]
+          - name: availability
+            type: select
+            options:
+              values: [available, coming-soon]
+        description: "Verified purchase URLs only — never an invented ASIN/checkout link."
+      - name: pressRelease
+        label: Linked press release path
+        type: string
+        pattern:
+          regex: "^/press/"
+          message: "Must start with /press/ or be left blank."
+      - name: featured
+        type: boolean
+      - name: order
+        type: number
+      - name: faq
+        label: FAQ (renders on the book page + FAQPage schema)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{question}"
+        fields:
+          - name: question
+            type: string
+            required: true
+          - name: answer
+            type: text
+            required: true
+        description: "Keep answers factual; only visible FAQs are emitted as FAQPage structured data."
+      - name: body
+        label: Page body (Markdown)
+        type: rich-text
+        required: true
+
+  # ── Store products ───────────────────────────────────────────────────────
+  - name: products
+    label: Store products
+    type: collection
+    path: src/content/products
+    format: yaml-frontmatter
+    view:
+      primary: title
+      sort: order
+      order: asc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: status
+        label: Publication status
+        type: select
+        required: true
+        options:
+          values:
+            - { name: draft, label: Draft }
+            - { name: published, label: Published }
+            - { name: archived, label: Archived }
+      - name: publishedAt
+        type: date
+        required: true
+      - name: updatedAt
+        type: date
+        required: true
+      - name: legacyUrl
+        label: Legacy URL
+        type: string
+        readonly: true
+      - name: priceCents
+        label: Price in cents (legacy reference only)
+        type: number
+        description: "e.g. 2700 = $27.00. Reference only — live prices must come from Square/Stripe; this value is not shown to search engines."
+      - name: priceNote
+        type: string
+      - name: checkoutUrl
+        label: Checkout URL (must be verified)
+        type: string
+        pattern:
+          regex: "^(https://.*)?$"
+          message: "Only https:// links may be published. Leave EMPTY for “order pending / contact” state."
+        description: "Leave EMPTY unless a verified Square/Stripe/PayPal link exists. An invented link is worse than none — the site renders an honest “not wired” state instead."
+      - name: availability
+        type: select
+        options:
+          values: [active, coming-soon, retired]
+      - name: collection
+        type: select
+        options:
+          values: [books, evangelism-tools]
+      - name: image
+        type: image
+        required: true
+      - name: imageAlt
+        type: string
+        required: true
+      - name: featured
+        type: boolean
+      - name: order
+        type: number
+      - name: body
+        label: Page body (Markdown)
+        type: rich-text
+        required: true
+
+  # ── Blog posts ───────────────────────────────────────────────────────────
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    view:
+      primary: title
+      sort: publishedAt
+      order: desc
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: status
+        label: Publication status
+        type: select
+        required: true
+        options:
+          values:
+            - { name: draft, label: Draft }
+            - { name: published, label: Published }
+            - { name: archived, label: Archived }
+      - name: publishedAt
+        type: date
+        required: true
+      - name: updatedAt
+        type: date
+        required: true
+      - name: legacyUrl
+        label: Legacy URL
+        type: string
+        readonly: true
+      - name: author
+        type: string
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: body
+        label: Post body (Markdown)
+        type: rich-text
+        required: true

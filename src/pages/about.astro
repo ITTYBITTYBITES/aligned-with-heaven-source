@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="About Dr. Earle S. Gregory"
+  description="Educator, ministry leader and author helping readers live with intention, prepare wisely, and face eternity with peace and confidence in Christ."
+  path="/about/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 grid gap-10 lg:grid-cols-5 items-start">
+    <figure class="lg:col-span-2 bg-white rounded-xl ring-1 ring-black/5 p-6 text-center">
+      <img src="/images/legacy/dr-gregory.webp" alt="Dr. Earle S. Gregory" width="300" height="300" class="w-56 h-56 sm:w-64 sm:h-64 rounded-full object-cover mx-auto" />
+      <figcaption class="mt-4 text-sm text-ink/70">Dr. Earle S. Gregory — Educator, ministry leader, author</figcaption>
+    </figure>
+    <div class="lg:col-span-3 prose-content">
+      <h1 class="font-serif text-4xl font-bold text-navy">About Dr. Earle S. Gregory</h1>
+      <p class="mt-2 text-lg text-ink/85">Educator, ministry leader, and author helping readers live with intention, prepare wisely, and face eternity with peace and confidence in Christ.</p>
+
+      <h2>Author bio</h2>
+      <p>Earle S. Gregory brings a lifetime of experience to his writing. With a background that spans teaching from kindergarten through graduate school and serving as a school administrator, he has spent decades guiding others in both academic and spiritual growth. His work as an executor of wills and Power of Attorney has given him unique insights into the practical realities people face at the end of life.</p>
+      <p>Earle came to faith as a born-again Christian at the age of 67, a transformation that deepened his passion for sharing the truth of God’s Word. He holds an Associate in Ministry and has completed studies toward a Master of Biblical Studies, alongside years of church leadership and mission work.</p>
+      <p>Through his writing, Earle seeks to help readers live with intention, prepare wisely, and face eternity with peace and confidence in Christ.</p>
+
+      <h2>Why Dr. Gregory writes</h2>
+      <p>Dr. Gregory writes to lead readers to Jesus Christ as Lord and Savior. They learn that it is never too late to make things right with God. With that knowledge, readers develop a relationship with God that changes everything about how they live and die. His heart’s desire is to help people finish well and to ensure they can face death with peace rather than fear.</p>
+
+      <h2>Connected to Aligned With Heaven</h2>
+      <p>His writings serve as one part of Aligned With Heaven Inc., the broader mission of he and his wife, the Reverend Juliann Gregory. Their ministry focuses primarily on the preparation of evangelistic tools such as <em>Golfing With The King</em>. As avid cruisers, the Gregories conduct Bible studies on cruise ships. Reverend Gregory leads an intercessory prayer call three days each week, prays for all in need in any setting, and is a prayer warrior intent upon seeing a third great awakening, revival, and reformation in the United States of America.</p>
+    </div>
+  </div>
+</BaseLayout>

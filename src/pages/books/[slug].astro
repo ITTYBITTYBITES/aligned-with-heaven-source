@@ -1,0 +1,90 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, bookJsonLd, faqJsonLd } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  // Publication gate: only `published` entries become routes.
+  const books = await getCollection('books', ({ data }) => data.status === 'published');
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const d = book.data;
+const { Content } = await render(book);
+const bookPath = `/books/${book.id}/`;
+
+const jsonLd = [
+  bookJsonLd(
+    { title: d.title, description: d.description, author: d.author, cover: d.cover, retailers: d.retailers },
+    bookPath
+  ),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Books', path: '/books/' },
+    { name: d.title, path: bookPath },
+  ]),
+  ...(d.faq.length ? [faqJsonLd(d.faq)] : []),
+];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={bookPath}
+  image={d.cover}
+  type="book"
+  publishedTime={d.publishedAt}
+  modifiedTime={d.updatedAt}
+  jsonLd={jsonLd}
+>
+  {d.pressRelease && (
+    <div class="mx-auto max-w-6xl px-4 pt-8">
+      <a href={d.pressRelease} class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl border border-gold-deep/50 bg-gold/15 px-5 py-3 text-center text-sm text-navy hover:bg-gold/25">
+        <span class="uppercase tracking-widest text-gold-deep text-xs font-bold">For immediate release</span>
+        <span class="font-semibold"><em>The Reality of Death: Are You Ready?</em> is out November 17 — read the announcement</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  )}
+
+  <article class="mx-auto max-w-6xl px-4 py-12 grid gap-10 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <img src={d.cover} alt={d.coverAlt} width="720" height="960" class="w-full max-w-md mx-auto rounded-lg shadow-lg ring-1 ring-black/10 bg-sky object-contain" />
+      {d.retailers.length > 0 && (
+        <div class="mt-6 space-y-3 max-w-md mx-auto">
+          <h2 class="font-serif text-lg font-bold text-navy">Where to buy</h2>
+          {d.retailers.map((r) => (
+            <a href={r.url} rel="noopener noreferrer" class="flex items-center justify-between gap-3 rounded-md border border-royal/20 bg-white px-4 py-3 text-sm font-semibold text-royal hover:border-gold hover:text-navy">
+              <span>{r.label}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          ))}
+          <p class="text-xs text-ink/60">Outbound purchase links. Aligned With Heaven is not the seller or fulfillment party for Amazon-fulfilled orders.</p>
+        </div>
+      )}
+    </div>
+
+    <div class="lg:col-span-3">
+      <p class="text-xs uppercase tracking-widest text-royal/80">Book by {d.author}</p>
+      <h1 class="font-serif text-4xl font-bold text-navy mt-2">{d.title}</h1>
+      <div class="prose-content mt-6">
+        <Content />
+      </div>
+
+      {d.faq.length > 0 && (
+        <section class="mt-10" aria-labelledby="faq-heading">
+          <h2 id="faq-heading" class="font-serif text-2xl font-bold text-navy">Questions &amp; answers</h2>
+          <div class="mt-4 divide-y divide-royal/10 rounded-xl ring-1 ring-black/5 bg-white">
+            {d.faq.map((item) => (
+              <details class="p-5 group">
+                <summary class="cursor-pointer font-semibold text-royal group-open:text-navy">{item.question}</summary>
+                <p class="mt-3 leading-7 text-ink/90">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy-policy/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy policy for Aligned With Heaven Inc. — what this website does and does not collect."
+  path="/privacy-policy/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12 prose-content">
+    <h1 class="font-serif text-4xl font-bold text-navy">Privacy Policy</h1>
+
+    <div class="rounded-xl border border-dashed border-gold-deep/60 bg-gold/10 p-5 text-sm leading-6 not-prose">
+      <p class="font-semibold text-navy">Placeholder — legal text pending owner review.</p>
+      <p class="mt-1">The legacy privacy policy was served by a JavaScript-rendered GoDaddy page and could not be extracted verbatim; the legacy WordPress site linked to a dead <code>href="#"</code> for this page. This document outlines, in plain language, what this static website does and does not collect, and must be replaced with counsel-approved text before accepting personal data or processing donations.</p>
+    </div>
+
+    <h2>What this site collects</h2>
+    <p>This static website does not run a database and does not set tracking cookies by default. It loads no third-party analytics or advertising scripts in this demo build.</p>
+
+    <h2>Forms (when enabled)</h2>
+    <p>If the contact form or the free-resource signup is connected to a hosted provider (Formspree, Basin, Tally, or Constant Contact), that provider will process the information you submit — typically your name, email address, and message — under its own privacy policy. We do not sell personal information.</p>
+
+    <h2>Children’s privacy</h2>
+    <p>This site is not directed at children under 13, and we do not knowingly collect personal information from children.</p>
+
+    <h2>Your choices</h2>
+    <p>You may request deletion of any information you submitted by contacting us through the <a class="text-royal underline" href="/contact/">contact page</a>.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy as the site evolves. Material changes will be noted on this page with an updated date.</p>
+
+    <p class="text-sm text-ink/60">Last updated: 2026-11-18 (migration placeholder)</p>
+  </div>
+</BaseLayout>

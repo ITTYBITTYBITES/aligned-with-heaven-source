@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, productJsonLd } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  // Publication gate: only `published` products are routed.
+  const products = await getCollection('products', ({ data }) => data.status === 'published');
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const d = product.data;
+const { Content } = await render(product);
+const productPath = `/store/${product.id}/`;
+const price = d.priceCents != null ? `$${(d.priceCents / 100).toFixed(2)}` : null;
+
+const jsonLd = [
+  productJsonLd(
+    { title: d.title, description: d.description, image: d.image, sku: d.sku },
+    productPath
+  ),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Store', path: '/store/' },
+    { name: d.title, path: productPath },
+  ]),
+];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={productPath}
+  image={d.image}
+  type="product"
+  modifiedTime={d.updatedAt}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-6xl px-4 py-12 grid gap-10 lg:grid-cols-2">
+    <div class="bg-white rounded-xl ring-1 ring-black/5 p-6 flex items-center justify-center">
+      <img src={d.image} alt={d.imageAlt} width="560" height="420" class="max-h-96 object-contain" />
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-widest text-royal/80">Store</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">{d.title}</h1>
+      {price && <p class="mt-3 text-2xl font-semibold text-royal">${price} <span class="text-xs font-normal text-ink/60 align-middle">legacy-listed price — confirm</span>{d.priceNote ? <span class="block text-xs font-normal text-ink/60">{d.priceNote}</span> : null}</p>}
+
+      {d.checkoutUrl ? (
+        <a href={d.checkoutUrl} rel="noopener noreferrer" class="mt-6 inline-flex rounded-md bg-gold text-ink font-semibold px-6 py-3 hover:bg-gold-deep hover:text-white">Proceed to checkout →</a>
+      ) : (
+        <div class="mt-6 rounded-lg border border-dashed border-gold-deep/60 bg-gold/10 p-4 text-sm leading-6">
+          <p class="font-semibold text-navy">Checkout not wired in this demo.</p>
+          <p class="mt-1">No verified checkout URL exists for this product. Ministry-held goods are fulfilled through Square POS / phone orders; do not publish an invented link. See README → “Checkout” for the wiring options.</p>
+        </div>
+      )}
+
+      <div class="prose-content mt-6">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

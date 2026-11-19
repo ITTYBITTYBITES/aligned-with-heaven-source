@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Questions about Dr. Gregory's writings, book updates, resources, or speaking/media inquiries — get in touch with Aligned With Heaven Inc."
+  path="/contact/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Contact</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Get in touch</h1>
+    <p class="mt-3 leading-7 text-ink/90">For questions about Dr. Gregory’s writings, book updates, resources, or speaking/media inquiries, please use the form below.</p>
+
+    <div class="mt-6 rounded-xl border border-dashed border-gold-deep/60 bg-gold/10 p-5 text-sm leading-6">
+      <p class="font-semibold text-navy">Form delivery is intentionally not wired in this demo.</p>
+      <p class="mt-1">The legacy sites used hosted form providers (GoDaddy forms; WPForms + Constant Contact). To keep this build static, no messages are stored or sent from this page as shipped. Before launch, connect <strong>one</strong> hosted provider — Formspree, Basin, Tally, or your existing Constant Contact embed — and replace the disabled button. No endpoint has been invented.</p>
+    </div>
+
+    <form class="mt-6 grid gap-4 bg-white rounded-xl ring-1 ring-black/5 p-6" aria-describedby="contact-note">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <label class="grid gap-1 text-sm"><span class="font-semibold">First name</span><input name="firstName" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="given-name" /></label>
+        <label class="grid gap-1 text-sm"><span class="font-semibold">Last name</span><input name="lastName" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="family-name" /></label>
+      </div>
+      <label class="grid gap-1 text-sm"><span class="font-semibold">Email</span><input name="email" type="email" required class="rounded-md border border-royal/30 px-3 py-2" autocomplete="email" /></label>
+      <label class="grid gap-1 text-sm"><span class="font-semibold">Comment or message</span><textarea name="message" rows="4" required class="rounded-md border border-royal/30 px-3 py-2"></textarea></label>
+      <button type="submit" disabled class="rounded-md bg-navy/60 text-white font-semibold px-5 py-3 cursor-not-allowed" title="Enable after wiring a form provider — see README">Send (demo only — not connected)</button>
+      <p id="contact-note" class="text-xs text-ink/60">Please also read the <a class="text-royal underline" href="/privacy-policy/">Privacy Policy</a> before submitting any personal information.</p>
+    </form>
+  </div>
+</BaseLayout>

@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #10182b;
+  --color-navy: #16233f;
+  --color-royal: #1f3a5f;
+  --color-sky: #e9eef7;
+  --color-gold: #c9a227;
+  --color-gold-deep: #a8821c;
+  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f8f7f4;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Announcement bar: only one slide visible at a time.
+   Before JS runs, the first slide is shown (progressive enhancement).
+   After JS runs (.js-ready), .is-active controls visibility. */
+.announce-slide { display: none; align-items: center; }
+.announce-bar:not(.js-ready) .announce-slide:first-child { display: flex; }
+.announce-bar.js-ready .announce-slide.is-active { display: flex; }
+
+.prose-content h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-navy);
+}
+
+.prose-content p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+}
+
+.prose-content ul,
+.prose-content ol {
+  margin: 0.5rem 0 1rem 1.5rem;
+  line-height: 1.75;
+}
+.prose-content ul {
+  list-style: disc;
+}
+.prose-content ol {
+  list-style: decimal;
+}

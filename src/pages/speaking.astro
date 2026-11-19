@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const topics = [
+  'Are You Ready for Eternity? Preparing Your Heart Today',
+  'Facing Death Without Fear: Finding Peace Through Faith',
+  'Putting Your House in Order: Practical Steps That Matter',
+  'Living with Eternity in Mind: How Perspective Changes Everything',
+  'From Uncertainty to Confidence: Knowing Where You Will Spend Eternity',
+  'It Is Not Too Late: Making Things Right While You Can',
+  'More Than a Good Life: Why a Relationship with God Matters',
+  'A Legacy That Lasts: Preparing for What You Leave Behind',
+];
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Speaking & Media', path: '/speaking/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Speaking & Media"
+  description="Invite Dr. Earle S. Gregory for interviews, podcast conversations, church ministry discussions, and launch-creation opportunities connected to The Reality of Death: Are You Ready?"
+  path="/speaking/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Speaking &amp; Media</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">A thoughtful voice for serious conversations</h1>
+    <p class="mt-4 leading-7 text-ink/90">Invite Dr. Gregory for interviews, podcast conversations, church ministry discussions, and launch-creation opportunities connected to <em>The Reality of Death: Are You Ready?</em></p>
+
+    <h2 class="font-serif text-2xl font-bold text-navy mt-10">Topics</h2>
+    <ol class="mt-4 grid gap-3 sm:grid-cols-2">
+      {topics.map((topic, i) => (
+        <li class="bg-white rounded-lg ring-1 ring-black/5 px-4 py-3 flex gap-3"><span class="font-serif font-bold text-gold-deep">{i + 1}.</span><span class="leading-6">{topic}</span></li>
+      ))}
+    </ol>
+
+    <section class="mt-12 bg-white rounded-xl ring-1 ring-black/5 p-6">
+      <h2 class="font-serif text-2xl font-bold text-navy">Book or invite him to speak</h2>
+      <p class="mt-2 leading-7 text-ink/90">Speaking/media inquiries are handled through the contact form. Please include the event or outlet, preferred dates, audience size, and how you heard about Dr. Gregory.</p>
+      <p class="mt-3 text-sm text-ink/70"><strong>Media kit:</strong> coming soon — downloadable photos, book cover images, press information and launch materials will be added when available. (This matches the legacy site’s current status.)</p>
+      <a class="mt-4 inline-flex rounded-md bg-navy text-white font-semibold px-5 py-3 hover:bg-royal" href="/contact/">Contact for speaking inquiries →</a>
+    </section>
+  </div>
+</BaseLayout>

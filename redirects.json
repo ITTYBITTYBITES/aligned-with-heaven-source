@@ -1,0 +1,41 @@
+{
+  "generated": "2026-11-18",
+  "notes": [
+    "Source: legacy crawls of alignedwithheaven.net (GoDaddy sitemaps/feeds) and therealityofdeath.com (WordPress).",
+    "status uses Cloudflare Pages _redirects semantics (301 permanent).",
+    "host='A' rules belong in the main project's public/_redirects.",
+    "host='B' rules belong in deploy/_redirects.therealityofdeath.com (separate tiny redirect project) or Bulk Redirects on B's zone — the root '/' rule must not ship in the shared project.",
+    "Feed URLs (/f.json, /f.rss, /f.atom) are intentionally NOT redirected; this build regenerates them.",
+    "Archive policy for content that is intentionally dropped: 301 to nearest successor (default /blog/ or /) — there are no intentionally-deleted URLs today."
+  ],
+  "redirects": [
+    { "host": "A", "from": "/shop", "to": "/store/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/products", "to": "/store/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/all", "to": "/store/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/categories/evangelism-tools", "to": "/store/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/products/365-days-to-becoming-a-supernatural-teacher", "to": "/books/365-days-to-becoming-a-supernatural-teacher/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/products/texting-with-the-king-phone-size", "to": "/store/texting-with-the-king-phone-size/", "status": 301 },
+    { "host": "A", "from": "/shop/ols/products/texting-with-the-king-computer-size", "to": "/store/texting-with-the-king-computer-size/", "status": 301 },
+    { "host": "A", "from": "/f/what-to-think-about-the-results-of-the-2026-elections", "to": "/blog/what-to-think-about-the-results-of-the-2026-elections/", "status": 301 },
+    { "host": "A", "from": "/f/*", "to": "/blog/:splat", "status": 301 },
+    { "host": "A", "from": "/sitemap.xml", "to": "/sitemap-index.xml", "status": 301 },
+    { "host": "A", "from": "/sitemap.website.xml", "to": "/sitemap-index.xml", "status": 301 },
+    { "host": "A", "from": "/sitemap.blog.xml", "to": "/sitemap-index.xml", "status": 301 },
+    { "host": "A", "from": "/sitemap.ols.xml", "to": "/sitemap-index.xml", "status": 301 },
+    { "host": "B", "from": "/", "to": "https://alignedwithheaven.net/books/the-reality-of-death-are-you-ready/", "status": 301, "note": "only if B is repointed at a redirect target or separate Pages project; must not ship in the shared project" },
+    { "host": "B", "from": "/the-book/", "to": "https://alignedwithheaven.net/books/the-reality-of-death-are-you-ready/", "status": 301 },
+    { "host": "B", "from": "/the-audience/", "to": "https://alignedwithheaven.net/books/the-reality-of-death-are-you-ready/audience/", "status": 301 },
+    { "host": "B", "from": "/about-dr-gregory/", "to": "https://alignedwithheaven.net/about/", "status": 301 },
+    { "host": "B", "from": "/speaking-and-media/", "to": "https://alignedwithheaven.net/speaking/", "status": 301 },
+    { "host": "B", "from": "/contact/", "to": "https://alignedwithheaven.net/contact/", "status": 301 },
+    { "host": "B", "from": "/leadmagnet/", "to": "https://alignedwithheaven.net/books/the-reality-of-death-are-you-ready/free-resource/", "status": 301 },
+    { "host": "B", "from": "/aligned-with-heaven/", "to": "https://alignedwithheaven.net/", "status": 301 },
+    { "host": "B", "from": "/support-aligned-with-heaven-download-link/", "to": "https://alignedwithheaven.net/give/", "status": 301 },
+    { "host": "B", "from": "/blog-posts/", "to": "https://alignedwithheaven.net/blog/", "status": 301 },
+    { "host": "B", "from": "/hello-world/", "to": "https://alignedwithheaven.net/blog/", "status": 301 },
+    { "host": "B", "from": "/category/uncategorized/", "to": "https://alignedwithheaven.net/blog/", "status": 301 },
+    { "host": "B", "from": "/author/angelokeon/", "to": "https://alignedwithheaven.net/about/", "status": 301 },
+    { "host": "B", "from": "/wp-json/*", "to": "https://alignedwithheaven.net/", "status": 301 },
+    { "host": "B", "from": "/feed/", "to": "https://alignedwithheaven.net/f.rss", "status": 301 }
+  ]
+}

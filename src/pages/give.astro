@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../lib/jsonld';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Give', path: '/give/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Give"
+  description="Support the mission of Aligned With Heaven Inc. — a 501(c)(3) nonprofit providing evangelistic tools and resources."
+  path="/give/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-3xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Give</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Your generous gift helps us reach a lost and hurting world</h1>
+    <p class="mt-4 leading-7 text-ink/90">Together, we can make a difference. Aligned With Heaven Inc. is a 501(c)(3) nonprofit organization; gifts support the mission of bringing evangelistic tools — books, devotionals, discipleship materials and more — to churches, schools and individuals.</p>
+
+    <div class="mt-8 rounded-xl border border-dashed border-gold-deep/60 bg-gold/10 p-5 text-sm leading-6">
+      <p class="font-semibold text-navy">Donation destination is intentionally not invented.</p>
+      <p class="mt-1">The legacy sites used a GoDaddy donate button and a PayPal donation button, but no live donation URL was verified during extraction. Before launch, wire <strong>one</strong> verified destination — Stripe donation Payment Link (preferred for reconciliation) or the existing PayPal donation URL — per README → “Checkout”. Donation and product sales are intentionally tracked as separate destinations.</p>
+    </div>
+
+    <ul class="mt-6 grid gap-3 text-sm text-ink/85 leading-6">
+      <li class="bg-white rounded-lg ring-1 ring-black/5 px-4 py-3"><strong>Donations</strong> fund ministry operations and evangelistic outreach.</li>
+      <li class="bg-white rounded-lg ring-1 ring-black/5 px-4 py-3"><strong>Product purchases</strong> support materials production — see the <a class="text-royal underline" href="/store/">store</a>.</li>
+      <li class="bg-white rounded-lg ring-1 ring-black/5 px-4 py-3"><strong>Question about giving?</strong> Use the <a class="text-royal underline" href="/contact/">contact page</a>.</li>
+    </ul>
+  </div>
+</BaseLayout>

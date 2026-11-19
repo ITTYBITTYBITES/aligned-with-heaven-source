@@ -1,0 +1,10 @@
+# dependencies
+node_modules/
+# build output
+dist/
+# astro generated types
+.astro/
+# logs
+*.log
+# OS
+.DS_Store

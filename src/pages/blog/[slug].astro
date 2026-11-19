@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd, articleJsonLd } from '../../lib/jsonld';
+
+export async function getStaticPaths() {
+  // Publication gate: only `published` posts are routed.
+  const posts = await getCollection('posts', ({ data }) => data.status === 'published');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const postPath = `/blog/${post.id}/`;
+
+const jsonLd = [
+  articleJsonLd(
+    { title: d.title, description: d.description, author: d.author, publishedAt: d.publishedAt, updatedAt: d.updatedAt },
+    postPath
+  ),
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: d.title, path: postPath },
+  ]),
+];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  path={postPath}
+  type="article"
+  publishedTime={d.publishedAt}
+  modifiedTime={d.updatedAt}
+  jsonLd={jsonLd}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">{d.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })} · {d.author}</p>
+    <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">{d.title}</h1>
+    <div class="prose-content mt-6">
+      <Content />
+    </div>
+    <p class="mt-10 border-t border-royal/10 pt-6"><a class="text-royal font-semibold hover:underline" href="/blog/">← All posts</a></p>
+  </article>
+</BaseLayout>

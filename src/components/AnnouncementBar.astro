@@ -1,0 +1,43 @@
+---
+/**
+ * Top announcement strip shown on every page (both site sections).
+ *
+ * Slide 1 — National Hospice + Palliative Care Month recognition.
+ *   Rendered ONLY while `now < 2026-12-01T00:00:00`. That gives us:
+ *     1) build-time expiry (any rebuild on/after Dec 1 drops it entirely), and
+ *     2) client-side expiry via /js/announce.js (drops it for visitors on Dec 1
+ *        even if the deployed build predates the cutoff).
+ *   Badge links to nphihealth.org per the organization's display requirements
+ *   (same target the legacy site uses).
+ *
+ * Slide 2 — Press release announcement (no expiry; remove after launch window).
+ */
+const HOSPICE_CUTOFF = new Date('2026-12-01T00:00:00-07:00'); // Gilbert, AZ time
+const showHospice = new Date() < HOSPICE_CUTOFF;
+---
+
+<div id="announce-bar" class="announce-bar bg-ink text-sky text-xs">
+  <div class="mx-auto max-w-6xl px-4">
+
+    {showHospice && (
+      <div class="announce-slide is-active" data-expire="2026-12-01T00:00:00-07:00">
+        <a href="https://www.nphihealth.org/" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-3 sm:gap-4 py-1.5 text-center hover:text-gold">
+          <img src="/images/legacy/hospice-2026-badge.png" alt="National Hospice + Palliative Care Month — November 2026"
+               width="360" height="144" class="h-9 sm:h-10 w-auto" loading="lazy" />
+          <span class="leading-4">In recognition of National Hospice + Palliative Care Month — November 2026</span>
+        </a>
+      </div>
+    )}
+
+    <div class="announce-slide">
+      <a href="/press/reality-of-death-book-launch/" class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 py-1.5 text-center hover:text-gold">
+        <span class="uppercase tracking-widest text-gold font-semibold">For immediate release</span>
+        <span class="leading-4">The Reality of Death: Are You Ready? — paperback Nov&nbsp;17; free ebook through Nov&nbsp;21</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+  </div>
+  <script src="/js/announce.js" defer is:inline={false}></script>
+</div>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+
+const posts = (await getCollection('posts', ({ data }) => data.status === 'published')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Blog"
+  description="Notes and reflections from Aligned With Heaven Inc. — biblical perspective on current events and the mission of the ministry."
+  path="/blog/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-4xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Aligned With Heaven</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Blog</h1>
+
+    {posts.length === 0 && <p class="mt-6 text-ink/80">No published posts yet.</p>}
+
+    <ul class="mt-8 grid gap-6">
+      {posts.map((post) => (
+        <li class="bg-white rounded-xl ring-1 ring-black/5 shadow-sm p-6">
+          <p class="text-xs uppercase tracking-widest text-royal/80">{post.data.publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</p>
+          <h2 class="font-serif text-2xl font-bold text-navy mt-1"><a class="hover:text-royal" href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+          <p class="text-sm text-ink/80 mt-2">{post.data.description}</p>
+          <a class="mt-3 inline-block font-semibold text-royal hover:underline" href={`/blog/${post.id}/`}>Read the post →</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>

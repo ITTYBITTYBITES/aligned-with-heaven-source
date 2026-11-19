@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BookCard from '../../components/BookCard.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+
+const books = (await getCollection('books', ({ data }) => data.status === 'published')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Books', path: '/books/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Books"
+  description="Books by Dr. Earle S. Gregory and Aligned With Heaven Inc. — The Reality of Death: Are You Ready? and 365 Days to Becoming a Supernatural Teacher."
+  path="/books/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Aligned With Heaven</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Books</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink/90">Books written to lead readers to Jesus Christ as Lord and Savior — because it is never too late to make things right with God. Amazon-fulfilled titles link outbound; ministry-held materials are handled through the store and in person.</p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {books.map((book) => <BookCard book={book} />)}
+    </div>
+
+    <p class="mt-8 text-sm text-ink/70">Looking for purchase options? Amazon-fulfilled books link to Amazon. Ministry-held goods are listed in the <a class="text-royal underline" href="/store/">store</a>.</p>
+  </div>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { site } from '../../data/site';
+
+const products = (await getCollection('products', ({ data }) => data.status === 'published')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Store', path: '/store/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Store"
+  description="Aligned With Heaven store — evangelistic stickers and ministry materials. Amazon-fulfilled books are linked outbound from the books section."
+  path="/store/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-royal/80">Aligned With Heaven</p>
+    <h1 class="font-serif text-4xl font-bold text-navy mt-2">Store</h1>
+    <p class="mt-3 max-w-2xl leading-7 text-ink/90">Ministry-held goods and evangelistic tools. 365-day devotional books are also readable from the <a class="text-royal underline" href="/books/">books section</a>; broader selection is available in the <a class="text-royal underline" href={site.outbound.ebayStore} rel="noopener noreferrer">Aligned With Heaven eBay store</a>.</p>
+    <p class="mt-2 text-xs text-ink/60">Prices shown are the legacy site’s listed prices, for reference only — no checkout is wired in this demo. See README → “Checkout”.</p>
+
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+  </div>
+</BaseLayout>

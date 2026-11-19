@@ -1,0 +1,99 @@
+---
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import AnnouncementBar from '../components/AnnouncementBar.astro';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'book' | 'product';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const props = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <SeoHead {...props} />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:font-semibold">
+      Skip to main content
+    </a>
+
+    <AnnouncementBar />
+
+    <header class="bg-navy text-white">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-3 shrink-0">
+          <img src={site.logo} alt="Aligned With Heaven Inc. logo" width="48" height="48" class="h-12 w-12 rounded-full object-cover bg-white" />
+          <span class="font-serif text-lg leading-tight font-bold">Aligned With<br />Heaven Inc.</span>
+        </a>
+        <nav aria-label="Primary" class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm sm:text-base">
+          {nav.map((item) => {
+            const target = item.href.replace(/\/$/, '') || '/';
+            const active = target === current;
+            return (
+              <a href={item.href} aria-current={active ? 'page' : undefined}
+                 class:list={['py-1 hover:text-gold transition-colors', active && 'text-gold border-b-2 border-gold']}>
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-ink text-sky mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
+        <div>
+          <p class="font-serif font-bold text-white text-base">{site.name}</p>
+          <p class="mt-2 text-sky/90">{site.tagline}. A {site.legalForm}.</p>
+          <p class="mt-2 text-sky/90">Hours: {site.hours.weekdays}. {site.hours.weekends}.</p>
+          <p class="mt-2 text-sky/90">Phone (unverified — see README): {site.phoneDisplay}</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Explore</p>
+          <ul class="mt-2 space-y-1">
+            <li><a class="hover:text-gold" href="/books/">Books</a></li>
+            <li><a class="hover:text-gold" href="/store/">Store</a></li>
+            <li><a class="hover:text-gold" href="/about/">About Dr. Earle S. Gregory</a></li>
+            <li><a class="hover:text-gold" href="/speaking/">Speaking &amp; Media</a></li>
+            <li><a class="hover:text-gold" href="/give/">Give</a></li>
+            <li><a class="hover:text-gold" href="/press/">Press &amp; News</a></li>
+            <li><a class="hover:text-gold" href="/blog/">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Ministries &amp; partnerships</p>
+          <ul class="mt-2 space-y-1">
+            <li><a class="hover:text-gold" href="/books/the-reality-of-death-are-you-ready/">The Reality of Death: Are You Ready?</a></li>
+            <li><a class="hover:text-gold" href="/books/365-days-to-becoming-a-supernatural-teacher/">365 Days to Becoming a Supernatural Teacher</a></li>
+            <li><a class="hover:text-gold" href={site.outbound.ebayStore} rel="noopener noreferrer">Aligned With Heaven on eBay</a></li>
+          </ul>
+          <p class="mt-4"><a class="hover:text-gold" href="/privacy-policy/">Privacy Policy</a> · <a class="hover:text-gold" href="/terms-and-conditions/">Terms and Conditions</a></p>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-sky/80 flex flex-wrap justify-between gap-2">
+          <span>© {year} {site.name}. All rights reserved.</span>
+          <span>501(c)(3) nonprofit · Demo build — see README before production use</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
