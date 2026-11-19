@@ -16,7 +16,7 @@ export const site = {
   // Build-time public base. Overridden by SITE_URL (e.g. the GitHub Pages demo:
   // SITE_URL=https://ittybittybites.github.io/ — see .github/workflows/pages.yml).
   url: (import.meta.env.SITE_URL ?? 'https://alignedwithheaven.net').replace(/\/+$/, ''),
-  logo: '/images/legacy/awh-logo.jpg',
+  logo: '/images/legacy/awh-logo-artwork.jpg',
   hours: { weekdays: 'Monday - Friday: 9:00 AM - 5:00 PM', weekends: 'Saturday - Sunday: Closed' },
   /** Unverified — see README "Data that must be confirmed". */
   phoneDisplay: '(772) 772 678 8993',

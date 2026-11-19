@@ -65,3 +65,33 @@
   .ministry-header nav a { min-height: 44px; }
   .ministry-mission { gap: 1rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
 }
+
+/* Keep the complete Bible-and-plumb-bob artwork visible, without the white
+   padding and circular crop in the original presentation. */
+.ministry-hero-art {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  height: auto;
+  border: 1px solid rgba(198, 167, 91, .75);
+  border-radius: .2rem;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, .22);
+}
+.ministry-hero .ministry-golf-link {
+  color: #f3e6bc;
+  border: 0;
+}
+.ministry-hero .ministry-golf-link:hover { color: white; }
+.ministry-golf { scroll-margin-top: 1rem; }
+.ministry-golf-panel {
+  border-left: 3px solid #bca15d;
+  background: #f3eddf;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.ministry-golf-eyebrow {
+  color: #765b25;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
