@@ -17,7 +17,7 @@ const price = d.priceCents != null ? `$${(d.priceCents / 100).toFixed(2)}` : nul
       <a href={`/store/${product.id}/`} class="hover:text-royal">{d.title}</a>
     </h3>
     <p class="text-sm text-ink/80 line-clamp-3">{d.description}</p>
-    {price && <p class="text-sm font-semibold text-royal">${price}{d.priceNote ? ` — ${d.priceNote}` : ''} <span class="font-normal text-ink/60">(price as listed on legacy site)</span></p>}
+    {price && <p class="text-sm font-semibold text-royal">{price}{d.priceNote ? ` — ${d.priceNote}` : ''} <span class="font-normal text-ink/60">(price as listed on legacy site)</span></p>}
     <div class="mt-auto pt-3 flex items-center justify-between gap-2">
       <span class="text-xs uppercase tracking-wide text-royal/80">Store</span>
       <a class="inline-flex items-center rounded-md bg-navy text-white text-sm font-semibold px-4 py-2 hover:bg-royal" href={`/store/${product.id}/`}>Details →</a>
