@@ -25,6 +25,9 @@ const year = new Date().getFullYear();
 <html lang="en-US">
   <head>
     <SeoHead {...props} />
+    {new Date() < new Date('2026-12-01T00:00:00-07:00') && (
+      <link rel="preload" as="image" href="/images/legacy/hospice-2026-badge.png" fetchpriority="high" />
+    )}
   </head>
   <body class="min-h-screen flex flex-col antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:font-semibold">

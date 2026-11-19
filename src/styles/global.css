@@ -32,6 +32,11 @@ body {
 .announce-slide { display: none; align-items: center; }
 .announce-bar:not(.js-ready) .announce-slide:first-child { display: flex; }
 .announce-bar.js-ready .announce-slide.is-active { display: flex; }
+/* Announcement bar: reserve the row height before the badge image arrives so the
+   bar never collapses/reflows while loading (avoids layout shift on slow links). */
+.announce-bar .announce-slide > a { min-height: 2.75rem; }
+.announce-bar .announce-slide img { background-color: transparent; }
+
 
 .prose-content h2 {
   font-family: var(--font-serif);
