@@ -40,12 +40,13 @@ const year = new Date().getFullYear();
     <AnnouncementBar />
 
     <header class="bg-navy text-white">
+      <input id="awh-mobile-nav" type="checkbox" class="peer sr-only lg:hidden" />
       <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3 shrink-0">
           <img src={site.logo} alt="Aligned With Heaven Inc. logo" width="48" height="48" class="h-12 w-12 rounded-full object-cover bg-white" />
           <span class="font-serif text-lg leading-tight font-bold">Aligned With<br />Heaven Inc.</span>
         </a>
-        <nav aria-label="Primary" class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm sm:text-base">
+        <nav aria-label="Primary" class="hidden lg:flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm sm:text-base">
           {nav.map((item) => {
             const target = item.href.replace(/\/$/, '') || '/';
             const active = target === current;
@@ -57,7 +58,26 @@ const year = new Date().getFullYear();
             );
           })}
         </nav>
+        <label for="awh-mobile-nav" class="lg:hidden inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md border border-white/30 px-3 py-2 text-sm font-semibold">
+          Menu <span aria-hidden="true">☰</span>
+        </label>
       </div>
+      <nav aria-label="Mobile" class="hidden peer-checked:block lg:hidden border-t border-white/10">
+        <ul class="mx-auto max-w-6xl px-4 py-2">
+          {nav.map((item) => {
+            const target = item.href.replace(/\/$/, '') || '/';
+            const active = target === current;
+            return (
+              <li>
+                <a href={item.href} aria-current={active ? 'page' : undefined}
+                   class:list={['block rounded-md px-2 py-2.5 text-base hover:bg-white/10', active && 'text-gold font-semibold']}>
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
     </header>
 
     <main id="main" class="flex-1">

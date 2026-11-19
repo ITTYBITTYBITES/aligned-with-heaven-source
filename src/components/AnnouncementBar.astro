@@ -22,15 +22,18 @@ const showHospice = new Date() < HOSPICE_CUTOFF;
     {showHospice && (
       <div class="announce-slide is-active" data-expire="2026-12-01T00:00:00-07:00">
         <a href="https://www.nphihealth.org/" target="_blank" rel="noopener noreferrer"
-           class="flex items-center justify-center gap-3 sm:gap-4 py-1.5 text-center hover:text-gold">
+           class="flex items-center justify-center gap-2 sm:gap-4 py-1.5 text-center hover:text-gold">
           <span class="inline-flex shrink-0 items-center rounded bg-white px-1.5 py-1">
             <img src="/images/legacy/hospice-2026-badge.png"
                  alt="National Hospice + Palliative Care Month — November 2026"
                  width="360" height="144"
-                 class="h-7 sm:h-8 w-auto"
+                 class="h-6 sm:h-8 w-auto"
                  loading="eager" fetchpriority="high" decoding="async" />
           </span>
-          <span class="leading-4">In recognition of National Hospice + Palliative Care Month — November 2026</span>
+          <span class="leading-tight text-[11px] sm:text-xs">
+            <span class="sm:hidden">National Hospice + Palliative Care Month — Nov 2026</span>
+            <span class="hidden sm:inline">In recognition of National Hospice + Palliative Care Month — November 2026</span>
+          </span>
         </a>
       </div>
     )}

@@ -33,14 +33,22 @@ body {
   outline-offset: 2px;
 }
 
-/* Announcement bar: only one slide visible at a time.
+/* Make the visually hidden menu checkbox visibly focus its label for keyboard users. */
+header > input[type="checkbox"]:focus-visible + div label {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Announcement bar: one static slide at a time (no rotation — rotating
+   slides changed the bar height and pushed the header around).
    Before JS runs, the first slide is shown (progressive enhancement).
    After JS runs (.js-ready), .is-active controls visibility. */
-.announce-slide { display: none; align-items: center; }
+.announce-bar { min-height: 2.75rem; }
+.announce-slide { display: none; align-items: center; justify-content: center; width: 100%; }
 .announce-bar:not(.js-ready) .announce-slide:first-child { display: flex; }
 .announce-bar.js-ready .announce-slide.is-active { display: flex; }
-/* Announcement bar: reserve the row height before the badge image arrives so the
-   bar never collapses/reflows while loading (avoids layout shift on slow links). */
+/* Reserve the row height before the badge image arrives so the bar never
+   collapses/reflows while loading (avoids layout shift on slow links). */
 .announce-bar .announce-slide > a { min-height: 2.75rem; }
 .announce-bar .announce-slide img { background-color: transparent; }
 
