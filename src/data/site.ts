@@ -12,7 +12,7 @@ export const site = {
   legalForm: '501(c)(3) nonprofit',
   tagline: 'Christian equipment outreach and evangelistic tools',
   description:
-    'Christian equipment nonprofit supporting outreach and spiritual warfare tools. Books, the "Golfing With The King" devotional, teaching resources and outbound store links.',
+    'Christian equipment nonprofit supporting outreach and spiritual warfare tools. Books, the "Golfing With The King" spiritual caddy, teaching resources and outbound store links.',
   // Build-time public base. Overridden by SITE_URL (e.g. the GitHub Pages demo:
   // SITE_URL=https://ittybittybites.github.io/ — see .github/workflows/pages.yml).
   url: (import.meta.env.SITE_URL ?? 'https://alignedwithheaven.net').replace(/\/+$/, ''),

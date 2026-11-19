@@ -54,7 +54,7 @@ Pages CMS only changes Git. The public site changes when a deployment runs (GitH
 ## Ground rules for this specific demo
 
 - Do **not** publish placeholder values: legal pages are placeholders, the phone number is unverified, checkout links are intentionally empty — publishing them is worse than leaving them out.
-- Do not change `status` to `published` for **Golfing With The King** until it is actually available.
+- **Golfing With The King** is presented as a ministry resource on the homepage, not as a book; confirm its format before adding any product or book listing.
 - Keep Amazon links exactly as verified (the only verified one: The Reality of Death ebook `B0HQ14DXF8`; publisher/paperback pages are linked from the press release page, not here).
 - The Hospice banner expires **December 1, 2026** automatically; contact the developer to remove it early or extend it.
 

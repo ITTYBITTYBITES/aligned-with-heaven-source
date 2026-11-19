@@ -63,7 +63,7 @@ npm run preview    # serves dist/ (use any static server; nothing needs a backen
 | Feeds | `/f.json`, `/f.rss`, `/f.atom` | Same URLs as legacy so subscribers don’t break |
 | AI inventory | `/llms.txt` | Generated from collections; see caveats below |
 | Sitemap | `/sitemap-index.xml` via `@astrojs/sitemap` | Drafts are never routed, so never appear; `lastmod` from legacy sitemap dates |
-| Gate demo | `/books/golfing-with-the-king/` | `status: draft` — **intentionally absent** from routes/sitemap/feeds |
+| Golfing With The King | Homepage section | Presented as a spiritual caddy; its exact format is unconfirmed and it is not listed as a book |
 
 Content lives in `src/content/{books,products,posts}/*.md` and is validated by Zod schemas in `src/content.config.ts`:
 
@@ -73,7 +73,7 @@ title, description, publishedAt, updatedAt    // required SEO metadata on every 
 legacyUrl?: string                             // optional, but set on every migrated entry
 ```
 
-`draft` entries (e.g. Golfing With The King) are excluded from `getStaticPaths`, sitemap, feeds and `llms.txt`. `archived` entries are also excluded — retired URLs should be handled by `public/_redirects` (301 to successor) rather than silently disappearing.
+`draft` entries are excluded from `getStaticPaths`, sitemap, feeds and `llms.txt`. `archived` entries are also excluded — retired URLs should be handled by `public/_redirects` (301 to successor) rather than silently disappearing.
 
 ## What is migrated vs. missing (honest inventory)
 
