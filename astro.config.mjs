@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // 404 and anything flagged noindex stay out of the sitemap.
-      filter: (page) => !new URL(page).pathname.startsWith('/404'),
+      filter: (page) => !['/404', '/admin-demo'].some((path) => new URL(page).pathname.startsWith(path)),
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '') || '/';
         if (legacyLastmod[path]) item.lastmod = legacyLastmod[path];

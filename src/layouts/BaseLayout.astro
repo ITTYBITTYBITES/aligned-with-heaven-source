@@ -3,7 +3,6 @@ import '../styles/global.css';
 import '../styles/ministry.css';
 import SeoHead from '../components/SeoHead.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
-import DemoReveal from '../components/DemoReveal.astro';
 import { site, nav } from '../data/site';
 
 interface Props {
@@ -30,7 +29,6 @@ const year = new Date().getFullYear();
     {new Date() < new Date('2026-12-01T00:00:00-07:00') && (
       <link rel="preload" as="image" href="/images/legacy/hospice-2026-badge.png" fetchpriority="high" />
     )}
-    <script is:inline src="/js/demo-reveal.js"></script>
   </head>
   <body class="ministry-site min-h-screen antialiased">
     <div id="demo-site-content" class="min-h-screen flex flex-col">
@@ -123,6 +121,5 @@ const year = new Date().getFullYear();
       </div>
     </footer>
     </div>
-    <DemoReveal brand="organization" />
   </body>
 </html>

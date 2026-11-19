@@ -14,7 +14,6 @@
 import '../styles/global.css';
 import '../styles/book-site.css';
 import SeoHead from '../components/SeoHead.astro';
-import DemoReveal from '../components/DemoReveal.astro';
 import { siteB, navB } from '../data/site';
 
 interface Props {
@@ -43,7 +42,6 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
     {showHospice && (
       <link rel="preload" as="image" href="/images/legacy/hospice-2026-badge.png" fetchpriority="high" />
     )}
-    <script is:inline src="/js/demo-reveal.js"></script>
   </head>
   <body class="book-site min-h-screen antialiased">
     <div id="demo-site-content" class="min-h-screen flex flex-col">
@@ -163,6 +161,5 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
       </div>
     </footer>
     </div>
-    <DemoReveal brand="book" />
   </body>
 </html>
