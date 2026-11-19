@@ -1,12 +1,12 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
-import { siteB } from '../../../data/site';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { siteB } from '../../data/site';
 
 const jsonLd = [
   breadcrumbJsonLd([
-    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'The Author', path: '/books/the-reality-of-death-are-you-ready/the-author/' },
+    { name: 'The Reality of Death', path: '/site-b/' },
+    { name: 'The Author', path: '/site-b/the-author/' },
   ]),
 ];
 
@@ -22,7 +22,7 @@ const facts = [
 <BaseLayoutB
   title="The Author — Dr. Earle S. Gregory"
   description="Dr. Earle S. Gregory is an educator, author and ministry leader. Learn about his work and how to invite him to speak."
-  path="/books/the-reality-of-death-are-you-ready/the-author/"
+  path="/site-b/the-author/"
   image="/images/legacy/dr-gregory.webp"
   jsonLd={jsonLd}
 >
@@ -52,11 +52,11 @@ const facts = [
       <h2 class="font-serif text-2xl font-bold">Invite Dr. Gregory</h2>
       <p class="mt-2 text-white/85 text-sm leading-6">He accepts speaking, podcast and media invitations on end-of-life preparation, faith, and finishing well.</p>
       <div class="mt-4 flex flex-wrap gap-3">
-        <a class="rounded-md bg-siteb-gold text-siteb-ink font-bold px-5 py-3 hover:brightness-110" href="/books/the-reality-of-death-are-you-ready/speaking-and-media/">Speaking &amp; media →</a>
+        <a class="rounded-md bg-siteb-gold text-siteb-ink font-bold px-5 py-3 hover:brightness-110" href="/site-b/speaking-and-media/">Speaking &amp; media →</a>
         <a class="rounded-md border border-white/40 text-white font-semibold px-5 py-3 hover:bg-white/10" href={`mailto:${siteB.mediaEmail}`}>{siteB.mediaEmail}</a>
       </div>
     </section>
 
-    <p class="mt-8 text-sm text-ink/70"><a class="text-siteb-teal underline" href="/books/the-reality-of-death-are-you-ready/">← Back to the book</a></p>
+    <p class="mt-8 text-sm text-ink/70"><a class="text-siteb-teal underline" href="/site-b/">← Back to the book</a></p>
   </div>
 </BaseLayoutB>

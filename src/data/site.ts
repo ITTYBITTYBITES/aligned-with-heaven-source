@@ -33,7 +33,7 @@ export const site = {
  * SITE B — the dedicated website for a single book (currently The Reality of
  * Death). This is the brand that will live at its own domain (therealityofdeath.com)
  * once the funnel goes live; until then these routes are served under
- * /books/the-reality-of-death-are-you-ready/ as a preview of that site.
+ * /site-b/ as a preview of that site.
  *
  * Only verified facts belong here. The publisher (Redemption Press) and the
  * 2026 release are stated in the author's press release; everything else is
@@ -58,14 +58,14 @@ export const siteB = {
 
 /** Site B navigation — mirrors the legacy site's own menu structure. */
 export const navB = [
-  { label: 'Home', href: '/books/the-reality-of-death-are-you-ready/' },
-  { label: 'The Book', href: '/books/the-reality-of-death-are-you-ready/the-book/' },
-  { label: 'The Audience', href: '/books/the-reality-of-death-are-you-ready/audience/' },
-  { label: 'The Author', href: '/books/the-reality-of-death-are-you-ready/the-author/' },
-  { label: 'Free Guide', href: '/books/the-reality-of-death-are-you-ready/free-resource/' },
-  { label: 'Speaking & Media', href: '/books/the-reality-of-death-are-you-ready/speaking-and-media/' },
+  { label: 'Home', href: '/site-b/' },
+  { label: 'The Book', href: '/site-b/the-book/' },
+  { label: 'The Audience', href: '/site-b/audience/' },
+  { label: 'The Author', href: '/site-b/the-author/' },
+  { label: 'Free Guide', href: '/site-b/free-resource/' },
+  { label: 'Speaking & Media', href: '/site-b/speaking-and-media/' },
   { label: 'Press', href: '/press/reality-of-death-book-launch/' },
-  { label: 'Contact', href: '/books/the-reality-of-death-are-you-ready/contact/' },
+  { label: 'Contact', href: '/site-b/contact/' },
 ] as const;
 
 export const nav = [

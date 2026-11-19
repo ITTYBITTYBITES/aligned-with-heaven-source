@@ -78,7 +78,7 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
 
     <header class="bg-white border-b-4 border-siteb-teal">
       <div class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <a href="/books/the-reality-of-death-are-you-ready/" class="shrink-0" aria-label={`${siteB.name} — home`}>
+        <a href="/site-b/" class="shrink-0" aria-label={`${siteB.name} — home`}>
           <img src={siteB.wordmark} alt={siteB.name}
                width="420" height="128" class="h-11 sm:h-14 w-auto" loading="eager" />
         </a>
@@ -111,18 +111,18 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
         <div>
           <p class="font-semibold text-white">Explore</p>
           <ul class="mt-2 space-y-1">
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/the-book/">The Book</a></li>
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/audience/">The Audience</a></li>
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/the-author/">The Author</a></li>
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/free-resource/">Free Guide</a></li>
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/speaking-and-media/">Speaking &amp; Media</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/the-book/">The Book</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/audience/">The Audience</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/the-author/">The Author</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/free-resource/">Free Guide</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/speaking-and-media/">Speaking &amp; Media</a></li>
             <li><a class="hover:text-siteb-gold" href="/press/reality-of-death-book-launch/">Press Release</a></li>
           </ul>
         </div>
         <div>
           <p class="font-semibold text-white">Contact</p>
           <ul class="mt-2 space-y-1">
-            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/contact/">Contact the author</a></li>
+            <li><a class="hover:text-siteb-gold" href="/site-b/contact/">Contact the author</a></li>
             <li><a class="hover:text-siteb-gold" href={`mailto:${siteB.mediaEmail}`}>{siteB.mediaEmail}</a></li>
           </ul>
           <p class="mt-4"><a class="hover:text-siteb-gold" href="/legal/privacy/">Privacy Policy</a> · <a class="hover:text-siteb-gold" href="/legal/terms/">Terms and Conditions</a></p>
@@ -131,7 +131,7 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
       <div class="border-t border-white/15">
         <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-white/70 flex flex-wrap justify-between gap-2">
           <span>© {year} {siteB.name} · {siteB.author}</span>
-          <span>A ministry of <a class="underline hover:text-siteb-gold" href={site.parentUrl}>{siteB.parentName}</a></span>
+          <span>A ministry of <a class="underline hover:text-siteb-gold" href="/">{siteB.parentName}</a></span>
         </div>
       </div>
     </footer>

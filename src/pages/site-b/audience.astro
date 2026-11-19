@@ -1,6 +1,6 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const faqs = [
   { q: 'I know I\u2019m getting older, but I\u2019m not sure I\u2019m ready to die.', a: 'I try not to think about it too much, but the reality is getting closer, and I don\u2019t feel prepared. The book meets you there, with practical steps and biblical clarity.' },
@@ -14,8 +14,8 @@ const jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Books', path: '/books/' },
-    { name: 'The Reality of Death: Are You Ready?', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'The Audience', path: '/books/the-reality-of-death-are-you-ready/audience/' },
+    { name: 'The Reality of Death: Are You Ready?', path: '/site-b/' },
+    { name: 'The Audience', path: '/site-b/audience/' },
   ]),
 ];
 ---
@@ -23,7 +23,7 @@ const jsonLd = [
 <BaseLayoutB
   title="The Audience — The Reality of Death"
   description="Who is The Reality of Death: Are You Ready? for? Common thoughts readers bring — and what they will learn by reading it."
-  path="/books/the-reality-of-death-are-you-ready/audience/"
+  path="/site-b/audience/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-5xl px-4 py-12">
@@ -66,6 +66,6 @@ const jsonLd = [
       </figcaption>
     </figure>
 
-    <p class="mt-10"><a class="inline-flex rounded-md bg-navy text-white font-semibold px-5 py-3 hover:bg-royal" href="/books/the-reality-of-death-are-you-ready/">Explore the book →</a></p>
+    <p class="mt-10"><a class="inline-flex rounded-md bg-navy text-white font-semibold px-5 py-3 hover:bg-royal" href="/site-b/">Explore the book →</a></p>
   </div>
 </BaseLayoutB>

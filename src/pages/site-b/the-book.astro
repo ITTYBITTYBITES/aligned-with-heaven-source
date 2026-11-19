@@ -1,6 +1,6 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
 import { getEntry, render } from 'astro:content';
 
 const b = await getEntry('books', 'the-reality-of-death-are-you-ready');
@@ -10,8 +10,8 @@ const d = b.data;
 
 const jsonLd = [
   breadcrumbJsonLd([
-    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'The Book', path: '/books/the-reality-of-death-are-you-ready/the-book/' },
+    { name: 'The Reality of Death', path: '/site-b/' },
+    { name: 'The Book', path: '/site-b/the-book/' },
   ]),
 ];
 ---
@@ -19,7 +19,7 @@ const jsonLd = [
 <BaseLayoutB
   title="The Book — The Reality of Death: Are You Ready?"
   description={d.description}
-  path="/books/the-reality-of-death-are-you-ready/the-book/"
+  path="/site-b/the-book/"
   image={d.cover}
   type="book"
   jsonLd={jsonLd}
@@ -70,8 +70,8 @@ const jsonLd = [
       )}
 
       <div class="mt-10 flex flex-wrap gap-3">
-        <a class="rounded-md bg-siteb-teal text-white font-semibold px-5 py-3 hover:bg-siteb-deep" href="/books/the-reality-of-death-are-you-ready/free-resource/">Get the free guide →</a>
-        <a class="rounded-md border border-siteb-teal text-siteb-teal font-semibold px-5 py-3 hover:bg-siteb-teal hover:text-white" href="/books/the-reality-of-death-are-you-ready/">Back to home</a>
+        <a class="rounded-md bg-siteb-teal text-white font-semibold px-5 py-3 hover:bg-siteb-deep" href="/site-b/free-resource/">Get the free guide →</a>
+        <a class="rounded-md border border-siteb-teal text-siteb-teal font-semibold px-5 py-3 hover:bg-siteb-teal hover:text-white" href="/site-b/">Back to home</a>
       </div>
     </div>
   </div>

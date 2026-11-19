@@ -1,12 +1,12 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
-import { siteB, site } from '../../../data/site';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { siteB, site } from '../../data/site';
 
 const jsonLd = [
   breadcrumbJsonLd([
-    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'Contact', path: '/books/the-reality-of-death-are-you-ready/contact/' },
+    { name: 'The Reality of Death', path: '/site-b/' },
+    { name: 'Contact', path: '/site-b/contact/' },
   ]),
 ];
 ---
@@ -14,7 +14,7 @@ const jsonLd = [
 <BaseLayoutB
   title="Contact — The Reality of Death"
   description="Contact Dr. Earle S. Gregory about the book, interviews, review copies, or speaking engagements."
-  path="/books/the-reality-of-death-are-you-ready/contact/"
+  path="/site-b/contact/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-3xl px-4 py-12">
@@ -36,10 +36,10 @@ const jsonLd = [
       </div>
       <div class="bg-white rounded-xl ring-1 ring-black/5 p-6">
         <p class="font-semibold text-siteb-ink">About this website</p>
-        <p class="mt-1 text-sm text-ink/80 leading-6">This site is maintained by {site.name}, the ministry that publishes and distributes the book. The organization's main site is <a class="text-siteb-teal underline" href={site.parentUrl}>alignedwithheaven.net</a>.</p>
+        <p class="mt-1 text-sm text-ink/80 leading-6">This site is maintained by {site.name}, the ministry that publishes and distributes the book. The organization's main site is <a class="text-siteb-teal underline" href="/">alignedwithheaven.net</a>.</p>
       </div>
     </div>
 
-    <p class="mt-6 text-xs text-ink/60">We don't publish a physical address or phone number here. Use the <a class="text-siteb-teal underline" href={site.parentUrl}>main organization site</a> for office details.</p>
+    <p class="mt-6 text-xs text-ink/60">We don't publish a physical address or phone number here. Use the <a class="text-siteb-teal underline" href="/">main organization site</a> for office details.</p>
   </div>
 </BaseLayoutB>

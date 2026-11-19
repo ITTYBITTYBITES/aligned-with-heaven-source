@@ -9,6 +9,7 @@ export async function getStaticPaths() {
   return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
 }
 
+const { slug } = Astro.params;
 const { book } = Astro.props;
 const d = book.data;
 const { Content } = await render(book);
@@ -38,9 +39,9 @@ const jsonLd = [
   modifiedTime={d.updatedAt}
   jsonLd={jsonLd}
 >
-  {d.slug === 'the-reality-of-death-are-you-ready' && (
+  {slug === 'the-reality-of-death-are-you-ready' && (
     <div class="mx-auto max-w-6xl px-4 pt-8">
-      <a href="/books/the-reality-of-death-are-you-ready/" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-royal px-5 py-3 text-center text-sm text-white hover:bg-navy">
+      <a href="/site-b/" class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-royal px-5 py-3 text-center text-sm text-white hover:bg-navy">
         <span class="uppercase tracking-widest text-gold text-xs font-bold">Dedicated site</span>
         <span class="font-semibold">Visit the book’s own website — built and ready for therealityofdeath.com</span>
         <span aria-hidden="true">→</span>

@@ -1,13 +1,13 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
 
 const jsonLd = [
   breadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Books', path: '/books/' },
-    { name: 'The Reality of Death: Are You Ready?', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'Free Resource', path: '/books/the-reality-of-death-are-you-ready/free-resource/' },
+    { name: 'The Reality of Death: Are You Ready?', path: '/site-b/' },
+    { name: 'Free Resource', path: '/site-b/free-resource/' },
   ]),
 ];
 ---
@@ -15,7 +15,7 @@ const jsonLd = [
 <BaseLayoutB
   title="Free Resource — Burial, Cremation, or Other Options"
   description="Download the free guide: 'Burial, Cremation, or Other Options: What Do You Need to Know to Make the Right Decisions?' by Dr. Earle S. Gregory."
-  path="/books/the-reality-of-death-are-you-ready/free-resource/"
+  path="/site-b/free-resource/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-3xl px-4 py-12">

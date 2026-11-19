@@ -1,12 +1,12 @@
 ---
-import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
-import { breadcrumbJsonLd } from '../../../lib/jsonld';
-import { siteB } from '../../../data/site';
+import BaseLayoutB from '../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../lib/jsonld';
+import { siteB } from '../../data/site';
 
 const jsonLd = [
   breadcrumbJsonLd([
-    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
-    { name: 'Speaking & Media', path: '/books/the-reality-of-death-are-you-ready/speaking-and-media/' },
+    { name: 'The Reality of Death', path: '/site-b/' },
+    { name: 'Speaking & Media', path: '/site-b/speaking-and-media/' },
   ]),
 ];
 
@@ -23,7 +23,7 @@ const topics = [
 <BaseLayoutB
   title="Speaking & Media — The Reality of Death"
   description="Invite Dr. Earle S. Gregory to speak on end-of-life preparation, faith, and finishing well. Media contact for interviews and review copies."
-  path="/books/the-reality-of-death-are-you-ready/speaking-and-media/"
+  path="/site-b/speaking-and-media/"
   jsonLd={jsonLd}
 >
   <div class="mx-auto max-w-5xl px-4 py-12">
@@ -57,6 +57,6 @@ const topics = [
       <p class="mt-2 text-sm text-ink/85 leading-6">Review copies and the official press release are available on request. The launch announcement — including publication dates and the free-ebook window — is published at <a class="text-siteb-teal underline" href="/press/reality-of-death-book-launch/">the press release page</a>.</p>
     </section>
 
-    <p class="mt-8 text-sm text-ink/70"><a class="text-siteb-teal underline" href="/books/the-reality-of-death-are-you-ready/">← Back to the book</a></p>
+    <p class="mt-8 text-sm text-ink/70"><a class="text-siteb-teal underline" href="/site-b/">← Back to the book</a></p>
   </div>
 </BaseLayoutB>
