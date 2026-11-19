@@ -1,0 +1,135 @@
+---
+import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
+import { bookJsonLd, breadcrumbJsonLd, faqJsonLd } from '../../../lib/jsonld';
+import { siteB } from '../../../data/site';
+import { getEntry, render } from 'astro:content';
+
+const b = await getEntry('books', 'the-reality-of-death-are-you-ready');
+if (!b) throw new Error('Book entry missing');
+const { Content } = await render(b);
+const d = b.data;
+
+const jsonLd = [
+  bookJsonLd({ title: d.title, description: d.description, cover: d.cover, author: d.author, retailers: d.retailers as any }, '/books/the-reality-of-death-are-you-ready/'),
+  breadcrumbJsonLd([
+    { name: 'Aligned With Heaven', path: '/' },
+    { name: 'The Reality of Death: Are You Ready?', path: '/books/the-reality-of-death-are-you-ready/' },
+  ]),
+  ...(d.faq.length ? [faqJsonLd(d.faq)] : []),
+];
+
+const points = [
+  'Fear of death can be replaced with peace.',
+  'Uncertainty about eternity can become confident hope.',
+  'Putting things off only increases the burden.',
+  'A “good life” is not the same as a prepared life.',
+  'Regret can be replaced with reconciliation.',
+  'A passive faith can become an active, purposeful walk with God.',
+];
+---
+
+<BaseLayoutB
+  title="The Reality of Death: Are You Ready?"
+  description={d.description}
+  path="/books/the-reality-of-death-are-you-ready/"
+  image={d.cover}
+  type="book"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="bg-siteb-ink text-white">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16 grid gap-10 md:grid-cols-2 items-center">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-siteb-gold font-semibold">{siteB.tagline}</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-bold mt-3 leading-tight">The Reality of Death:<br />Are You Ready?</h1>
+        <p class="mt-5 text-lg text-white/90 leading-8 max-w-xl">{d.description}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="inline-flex rounded-md bg-siteb-gold text-siteb-ink font-bold px-6 py-3 hover:brightness-110" href="#get-the-book">Get the book →</a>
+          <a class="inline-flex rounded-md border border-white/40 text-white font-semibold px-6 py-3 hover:bg-white/10" href="/books/the-reality-of-death-are-you-ready/free-resource/">Free guide</a>
+        </div>
+        <p class="mt-4 text-sm text-white/70">By {d.author} · Published by {siteB.publisher}, {siteB.year}</p>
+      </div>
+      <div class="flex justify-center">
+        <img src={d.cover} alt={d.coverAlt} width="600" height="800"
+             class="w-full max-w-sm rounded-lg shadow-2xl" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMISE -->
+  <section class="mx-auto max-w-4xl px-4 py-14 prose-content">
+    <Content />
+  </section>
+
+  <!-- WHAT YOU WILL LEARN -->
+  <section class="bg-sky/60 border-y border-siteb-teal/15">
+    <div class="mx-auto max-w-5xl px-4 py-14">
+      <h2 class="font-serif text-3xl font-bold text-siteb-ink">By reading this book, you will learn that:</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {points.map((line) => (
+          <li class="bg-white rounded-lg px-4 py-3 text-sm leading-6 ring-1 ring-siteb-teal/15">{line}</li>
+        ))}
+      </ul>
+      <p class="mt-6"><a class="text-siteb-teal font-semibold underline" href="/books/the-reality-of-death-are-you-ready/audience/">See who this book is for →</a></p>
+    </div>
+  </section>
+
+  <!-- GET THE BOOK -->
+  <section id="get-the-book" class="mx-auto max-w-5xl px-4 py-14">
+    <h2 class="font-serif text-3xl font-bold text-siteb-ink">Get the book</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2">
+      {d.retailers.map((r: any) => (
+        <a href={r.url} rel="noopener noreferrer"
+           class="bg-white rounded-xl ring-1 ring-black/5 shadow-sm p-6 hover:ring-siteb-teal transition flex items-center justify-between gap-4">
+          <span>
+            <span class="block font-semibold text-siteb-ink">{r.label}</span>
+            <span class="block text-xs uppercase tracking-wide text-siteb-teal mt-1">{r.format}{r.availability === 'coming-soon' ? ' · coming soon' : ''}</span>
+          </span>
+          <span aria-hidden="true" class="text-siteb-teal text-xl">→</span>
+        </a>
+      ))}
+      <div class="bg-white rounded-xl ring-1 ring-dashed ring-siteb-teal/40 p-6">
+        <span class="block font-semibold text-siteb-ink">Paperback — November 17, 2026</span>
+        <p class="text-sm text-ink/70 mt-1">Released during National Hospice and Palliative Care Month. Retail links are added as they are confirmed.</p>
+      </div>
+    </div>
+    <p class="mt-4 text-xs text-ink/60">Links go to the retailer. This site does not process payments or store card data.</p>
+  </section>
+
+  <!-- FAQ -->
+  {d.faq.length > 0 && (
+    <section class="bg-white border-t border-black/5">
+      <div class="mx-auto max-w-4xl px-4 py-14">
+        <h2 class="font-serif text-3xl font-bold text-siteb-ink">Questions &amp; answers</h2>
+        <div class="mt-6 divide-y divide-black/10">
+          {d.faq.map((item: any) => (
+            <details class="py-4 group">
+              <summary class="cursor-pointer font-semibold text-siteb-ink list-none flex justify-between gap-4">
+                {item.question}<span class="text-siteb-teal group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="mt-2 text-ink/85 leading-7">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- AUTHOR STRIP -->
+  <section class="mx-auto max-w-5xl px-4 py-14">
+    <div class="bg-siteb-deep text-white rounded-2xl p-8 flex flex-col sm:flex-row gap-6 items-center">
+      <img src="/images/legacy/dr-gregory.webp" alt={`Portrait of ${d.author}`} width="200" height="200"
+           class="h-28 w-28 rounded-full object-cover ring-4 ring-white/20" loading="lazy" />
+      <div>
+        <p class="text-xs uppercase tracking-widest text-siteb-gold font-semibold">About the author</p>
+        <p class="font-serif text-2xl font-bold mt-1">{d.author}</p>
+        <p class="mt-2 text-white/85 text-sm leading-6">Educator, author and ministry leader. Read his story, his speaking topics and how to invite him to your church, podcast or event.</p>
+        <div class="mt-4 flex flex-wrap gap-3 text-sm">
+          <a class="underline hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/the-author/">About Dr. Gregory</a>
+          <a class="underline hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/speaking-and-media/">Speaking &amp; media</a>
+          <a class="underline hover:text-siteb-gold" href="/press/reality-of-death-book-launch/">Press release</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayoutB>

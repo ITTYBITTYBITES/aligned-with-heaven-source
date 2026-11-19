@@ -7,6 +7,13 @@
   --color-sky: #e9eef7;
   --color-gold: #c9a227;
   --color-gold-deep: #a8821c;
+  /* SITE B — The Reality of Death brand (teal drawn from the book's own
+     wordmark artwork; deep = footer/ink tone). */
+  --color-siteb-teal: #0f6f74;
+  --color-siteb-deep: #123c40;
+  --color-siteb-ink: #16302f;
+  --color-siteb-gold: #c9a227;
+
   --font-serif: Georgia, "Times New Roman", ui-serif, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }

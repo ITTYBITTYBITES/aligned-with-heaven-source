@@ -1,0 +1,78 @@
+---
+import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../../lib/jsonld';
+import { getEntry, render } from 'astro:content';
+
+const b = await getEntry('books', 'the-reality-of-death-are-you-ready');
+if (!b) throw new Error('Book entry missing');
+const { Content } = await render(b);
+const d = b.data;
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
+    { name: 'The Book', path: '/books/the-reality-of-death-are-you-ready/the-book/' },
+  ]),
+];
+---
+
+<BaseLayoutB
+  title="The Book — The Reality of Death: Are You Ready?"
+  description={d.description}
+  path="/books/the-reality-of-death-are-you-ready/the-book/"
+  image={d.cover}
+  type="book"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-6xl px-4 py-12 grid gap-10 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <img src={d.cover} alt={d.coverAlt} width="600" height="800"
+           class="w-full rounded-lg shadow-lg sticky top-6" loading="eager" />
+    </div>
+
+    <div class="lg:col-span-3">
+      <p class="text-xs uppercase tracking-widest text-siteb-teal/80">The Book</p>
+      <h1 class="font-serif text-4xl font-bold text-siteb-ink mt-2">{d.title}</h1>
+      <p class="mt-2 text-ink/80">By {d.author} · Published by Redemption Press, 2026</p>
+
+      <div class="prose-content mt-6">
+        <Content />
+      </div>
+
+      <section class="mt-10">
+        <h2 class="font-serif text-2xl font-bold text-siteb-ink">Where to buy</h2>
+        <div class="mt-4 grid gap-3">
+          {d.retailers.map((r: any) => (
+            <a href={r.url} rel="noopener noreferrer"
+               class="bg-white rounded-lg ring-1 ring-black/5 shadow-sm px-5 py-4 flex items-center justify-between gap-4 hover:ring-siteb-teal transition">
+              <span class="font-semibold text-siteb-ink">{r.label}</span>
+              <span class="text-xs uppercase tracking-wide text-siteb-teal">{r.format}</span>
+            </a>
+          ))}
+        </div>
+        <p class="mt-3 text-xs text-ink/60">Paperback (November 17, 2026) retailer links are added here as they are confirmed — never guessed.</p>
+      </section>
+
+      {d.faq.length > 0 && (
+        <section class="mt-10">
+          <h2 class="font-serif text-2xl font-bold text-siteb-ink">Questions &amp; answers</h2>
+          <div class="mt-4 divide-y divide-black/10">
+            {d.faq.map((item: any) => (
+              <details class="py-4 group">
+                <summary class="cursor-pointer font-semibold text-siteb-ink list-none flex justify-between gap-4">
+                  {item.question}<span class="text-siteb-teal group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="mt-2 text-ink/85 leading-7">{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a class="rounded-md bg-siteb-teal text-white font-semibold px-5 py-3 hover:bg-siteb-deep" href="/books/the-reality-of-death-are-you-ready/free-resource/">Get the free guide →</a>
+        <a class="rounded-md border border-siteb-teal text-siteb-teal font-semibold px-5 py-3 hover:bg-siteb-teal hover:text-white" href="/books/the-reality-of-death-are-you-ready/">Back to home</a>
+      </div>
+    </div>
+  </div>
+</BaseLayoutB>

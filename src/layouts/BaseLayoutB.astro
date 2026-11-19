@@ -1,0 +1,139 @@
+---
+/**
+ * SITE B LAYOUT — the book's own branded site.
+ *
+ * Deliberately separate from BaseLayout (the Aligned With Heaven site):
+ *  - its own masthead (book wordmark, not the org logo)
+ *  - its own navigation (mirrors the legacy therealityofdeath.com menu)
+ *  - its own footer: brand + parent-organization credit, no org hours/phone
+ *  - section-scoped accent color (Site B teal) so the two sites read differently
+ *
+ * When the funnel launches on its own domain these exact pages ship at the root;
+ * the only change will be `base`/canonical, not the design.
+ */
+import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
+import { siteB, navB, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'book';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown>[];
+  /** Hide the site-wide promo bar on pages where it competes (e.g. the free guide). */
+  hideAnnouncement?: boolean;
+}
+
+const props = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const year = new Date().getFullYear();
+const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
+---
+
+<!doctype html>
+<html lang="en-US" class="site-b">
+  <head>
+    <SeoHead {...props} />
+    {showHospice && (
+      <link rel="preload" as="image" href="/images/legacy/hospice-2026-badge.png" fetchpriority="high" />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-siteb-gold focus:text-white focus:px-4 focus:py-2 focus:font-semibold">
+      Skip to main content
+    </a>
+
+    {!props.hideAnnouncement && (
+      <div id="announce-bar" class="announce-bar bg-ink text-sky text-xs">
+        <div class="mx-auto max-w-6xl px-4">
+          {showHospice && (
+            <div class="announce-slide is-active" data-expire="2026-12-01T00:00:00-07:00">
+              <a href="https://www.nphihealth.org/" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-3 sm:gap-4 py-1.5 text-center hover:text-siteb-gold">
+                <span class="inline-flex shrink-0 items-center rounded bg-white px-1.5 py-1">
+                  <img src="/images/legacy/hospice-2026-badge.png"
+                       alt="National Hospice + Palliative Care Month — November 2026"
+                       width="360" height="144" class="h-7 sm:h-8 w-auto"
+                       loading="eager" fetchpriority="high" decoding="async" />
+                </span>
+                <span class="leading-4">In recognition of National Hospice + Palliative Care Month — November 2026</span>
+              </a>
+            </div>
+          )}
+          <div class="announce-slide">
+            <a href="/press/reality-of-death-book-launch/" class="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 py-1.5 text-center hover:text-siteb-gold">
+              <span class="uppercase tracking-widest text-siteb-gold font-semibold">For immediate release</span>
+              <span class="leading-4">Paperback Nov&nbsp;17 · free ebook through Nov&nbsp;21</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <script src="/js/announce.js" defer></script>
+      </div>
+    )}
+
+    <header class="bg-white border-b-4 border-siteb-teal">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="/books/the-reality-of-death-are-you-ready/" class="shrink-0" aria-label={`${siteB.name} — home`}>
+          <img src={siteB.wordmark} alt={siteB.name}
+               width="420" height="128" class="h-11 sm:h-14 w-auto" loading="eager" />
+        </a>
+        <nav aria-label="Site B" class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm">
+          {navB.map((item) => {
+            const target = item.href.replace(/\/$/, '');
+            const active = target === current;
+            return (
+              <a href={item.href} aria-current={active ? 'page' : undefined}
+                 class:list={['py-1 text-siteb-ink hover:text-siteb-teal transition-colors', active && 'font-semibold text-siteb-teal border-b-2 border-siteb-teal']}>
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-siteb-deep text-white/85 mt-16">
+      <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
+        <div>
+          <img src={siteB.wordmark} alt={siteB.name} width="360" height="110" class="h-10 w-auto bg-white rounded p-1.5" loading="lazy" />
+          <p class="mt-3">{siteB.tagline}</p>
+          <p class="mt-1 text-white/70">Published by {siteB.publisher}, {siteB.year}.</p>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Explore</p>
+          <ul class="mt-2 space-y-1">
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/the-book/">The Book</a></li>
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/audience/">The Audience</a></li>
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/the-author/">The Author</a></li>
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/free-resource/">Free Guide</a></li>
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/speaking-and-media/">Speaking &amp; Media</a></li>
+            <li><a class="hover:text-siteb-gold" href="/press/reality-of-death-book-launch/">Press Release</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-white">Contact</p>
+          <ul class="mt-2 space-y-1">
+            <li><a class="hover:text-siteb-gold" href="/books/the-reality-of-death-are-you-ready/contact/">Contact the author</a></li>
+            <li><a class="hover:text-siteb-gold" href={`mailto:${siteB.mediaEmail}`}>{siteB.mediaEmail}</a></li>
+          </ul>
+          <p class="mt-4"><a class="hover:text-siteb-gold" href="/legal/privacy/">Privacy Policy</a> · <a class="hover:text-siteb-gold" href="/legal/terms/">Terms and Conditions</a></p>
+        </div>
+      </div>
+      <div class="border-t border-white/15">
+        <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-white/70 flex flex-wrap justify-between gap-2">
+          <span>© {year} {siteB.name} · {siteB.author}</span>
+          <span>A ministry of <a class="underline hover:text-siteb-gold" href={site.parentUrl}>{siteB.parentName}</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

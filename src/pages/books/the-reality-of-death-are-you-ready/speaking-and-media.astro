@@ -1,0 +1,62 @@
+---
+import BaseLayoutB from '../../../layouts/BaseLayoutB.astro';
+import { breadcrumbJsonLd } from '../../../lib/jsonld';
+import { siteB } from '../../../data/site';
+
+const jsonLd = [
+  breadcrumbJsonLd([
+    { name: 'The Reality of Death', path: '/books/the-reality-of-death-are-you-ready/' },
+    { name: 'Speaking & Media', path: '/books/the-reality-of-death-are-you-ready/speaking-and-media/' },
+  ]),
+];
+
+// Topics mirror the book's own chapters/themes. No event, outlet or credential
+// is claimed that the book or press release does not state.
+const topics = [
+  { title: 'Preparing for death without fear', body: 'Practical steps — wills, finances, end-of-life wishes — paired with the peace that comes from settled faith.' },
+  { title: 'The “someplace in between” conversation', body: 'Why so many people prepare financially for death yet remain uncertain about eternity, and how to talk about it with family.' },
+  { title: 'Finishing well: legacy and reconciliation', body: 'Resolving unfinished business, seeking forgiveness, and sparing your family unnecessary burdens.' },
+  { title: 'Faith found later in life', body: 'Dr. Gregory came to faith at 67. A candid story for anyone who thinks it is too late to start.' },
+];
+---
+
+<BaseLayoutB
+  title="Speaking & Media — The Reality of Death"
+  description="Invite Dr. Earle S. Gregory to speak on end-of-life preparation, faith, and finishing well. Media contact for interviews and review copies."
+  path="/books/the-reality-of-death-are-you-ready/speaking-and-media/"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-5xl px-4 py-12">
+    <p class="text-xs uppercase tracking-widest text-siteb-teal/80">Speaking &amp; Media</p>
+    <h1 class="font-serif text-4xl font-bold text-siteb-ink mt-2">Invite Dr. Gregory</h1>
+    <p class="mt-3 max-w-2xl text-ink/85 leading-7">For interviews, review copies, or speaking inquiries, contact the author directly. Include your outlet, deadline, audience and intended angle so the request can be answered quickly.</p>
+
+    <div class="mt-6 bg-white rounded-xl ring-1 ring-black/5 shadow-sm p-6 flex flex-wrap items-center gap-4">
+      <div>
+        <p class="text-xs uppercase tracking-widest text-siteb-teal/80 font-semibold">Media contact</p>
+        <p class="font-serif text-xl font-bold text-siteb-ink mt-1">Dr. Earle S. Gregory</p>
+        <p class="text-sm mt-1"><a class="text-siteb-teal underline" href={`mailto:${siteB.mediaEmail}`}>{siteB.mediaEmail}</a></p>
+      </div>
+      <a class="ml-auto rounded-md bg-siteb-teal text-white font-semibold px-5 py-3 hover:bg-siteb-deep" href={`mailto:${siteB.mediaEmail}?subject=Speaking%20/%20Media%20inquiry%20—%20The%20Reality%20of%20Death`}>Email the author →</a>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="font-serif text-2xl font-bold text-siteb-ink">Topics</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        {topics.map((t) => (
+          <div class="bg-white rounded-xl ring-1 ring-black/5 shadow-sm p-5">
+            <h3 class="font-semibold text-siteb-ink">{t.title}</h3>
+            <p class="mt-1 text-sm text-ink/80 leading-6">{t.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="mt-10 bg-sky/60 rounded-xl ring-1 ring-siteb-teal/15 p-6">
+      <h2 class="font-serif text-xl font-bold text-siteb-ink">For reviewers</h2>
+      <p class="mt-2 text-sm text-ink/85 leading-6">Review copies and the official press release are available on request. The launch announcement — including publication dates and the free-ebook window — is published at <a class="text-siteb-teal underline" href="/press/reality-of-death-book-launch/">the press release page</a>.</p>
+    </section>
+
+    <p class="mt-8 text-sm text-ink/70"><a class="text-siteb-teal underline" href="/books/the-reality-of-death-are-you-ready/">← Back to the book</a></p>
+  </div>
+</BaseLayoutB>
