@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/ministry.css';
 import SeoHead from '../components/SeoHead.astro';
 import AnnouncementBar from '../components/AnnouncementBar.astro';
 import DemoReveal from '../components/DemoReveal.astro';
@@ -31,7 +32,7 @@ const year = new Date().getFullYear();
     )}
     <script is:inline src="/js/demo-reveal.js"></script>
   </head>
-  <body class="min-h-screen antialiased">
+  <body class="ministry-site min-h-screen antialiased">
     <div id="demo-site-content" class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:font-semibold">
       Skip to main content
@@ -39,12 +40,12 @@ const year = new Date().getFullYear();
 
     <AnnouncementBar />
 
-    <header class="bg-navy text-white">
+    <header class="ministry-header">
       <input id="awh-mobile-nav" type="checkbox" class="peer sr-only lg:hidden" />
       <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
         <a href="/" class="flex items-center gap-3 shrink-0">
           <img src={site.logo} alt="Aligned With Heaven Inc. logo" width="48" height="48" class="h-12 w-12 rounded-full object-cover bg-white" />
-          <span class="font-serif text-lg leading-tight font-bold">Aligned With<br />Heaven Inc.</span>
+          <span class="font-serif text-lg leading-tight font-bold text-navy">Aligned With<br />Heaven Inc.</span>
         </a>
         <nav aria-label="Primary" class="hidden lg:flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm sm:text-base">
           {nav.map((item) => {
@@ -52,17 +53,17 @@ const year = new Date().getFullYear();
             const active = target === current;
             return (
               <a href={item.href} aria-current={active ? 'page' : undefined}
-                 class:list={['py-1 hover:text-gold transition-colors', active && 'text-gold border-b-2 border-gold']}>
+                 class:list={['py-1 hover:text-gold transition-colors', active && 'ministry-nav-active']}>
                 {item.label}
               </a>
             );
           })}
         </nav>
-        <label for="awh-mobile-nav" class="lg:hidden inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md border border-white/30 px-3 py-2 text-sm font-semibold">
+        <label for="awh-mobile-nav" class="lg:hidden inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-md border border-royal/30 px-3 py-2 text-sm font-semibold text-navy">
           Menu <span aria-hidden="true">☰</span>
         </label>
       </div>
-      <nav aria-label="Mobile" class="hidden peer-checked:block lg:hidden border-t border-white/10">
+      <nav aria-label="Mobile" class="hidden peer-checked:block lg:hidden border-t border-royal/15">
         <ul class="mx-auto max-w-6xl px-4 py-2">
           {nav.map((item) => {
             const target = item.href.replace(/\/$/, '') || '/';
@@ -70,7 +71,7 @@ const year = new Date().getFullYear();
             return (
               <li>
                 <a href={item.href} aria-current={active ? 'page' : undefined}
-                   class:list={['block rounded-md px-2 py-2.5 text-base hover:bg-white/10', active && 'text-gold font-semibold']}>
+                   class:list={['block rounded-md px-2 py-2.5 text-base hover:bg-royal/10', active && 'ministry-nav-active font-semibold']}>
                   {item.label}
                 </a>
               </li>
@@ -84,16 +85,16 @@ const year = new Date().getFullYear();
       <slot />
     </main>
 
-    <footer class="bg-ink text-sky mt-16">
+    <footer class="ministry-footer mt-16">
       <div class="mx-auto max-w-6xl px-4 py-10 grid gap-8 md:grid-cols-3 text-sm">
         <div>
-          <p class="font-serif font-bold text-white text-base">{site.name}</p>
-          <p class="mt-2 text-sky/90">{site.tagline}. A {site.legalForm}.</p>
-          <p class="mt-2 text-sky/90">Hours: {site.hours.weekdays}. {site.hours.weekends}.</p>
-          <p class="mt-2 text-sky/90">Phone (unverified — see README): {site.phoneDisplay}</p>
+          <p class="font-serif font-bold text-navy text-base">{site.name}</p>
+          <p class="mt-2 text-ink/80">{site.tagline}. A {site.legalForm}.</p>
+          <p class="mt-2 text-ink/80">Hours: {site.hours.weekdays}. {site.hours.weekends}.</p>
+          <p class="mt-2 text-ink/80">Phone (unverified — see README): {site.phoneDisplay}</p>
         </div>
         <div>
-          <p class="font-semibold text-white">Explore</p>
+          <p class="font-semibold text-navy">Explore</p>
           <ul class="mt-2 space-y-1">
             <li><a class="hover:text-gold" href="/books/">Books</a></li>
             <li><a class="hover:text-gold" href="/store/">Store</a></li>
@@ -105,7 +106,7 @@ const year = new Date().getFullYear();
           </ul>
         </div>
         <div>
-          <p class="font-semibold text-white">Ministries &amp; partnerships</p>
+          <p class="font-semibold text-navy">Ministries &amp; partnerships</p>
           <ul class="mt-2 space-y-1">
             <li><a class="hover:text-gold" href="/books/the-reality-of-death-are-you-ready/">The Reality of Death: Are You Ready?</a></li>
             <li><a class="hover:text-gold" href="/books/365-days-to-becoming-a-supernatural-teacher/">365 Days to Becoming a Supernatural Teacher</a></li>
@@ -114,8 +115,8 @@ const year = new Date().getFullYear();
           <p class="mt-4"><a class="hover:text-gold" href="/legal/privacy/">Privacy Policy</a> · <a class="hover:text-gold" href="/legal/terms/">Terms and Conditions</a></p>
         </div>
       </div>
-      <div class="border-t border-white/10">
-        <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-sky/80 flex flex-wrap justify-between gap-2">
+      <div class="border-t border-royal/15">
+        <div class="mx-auto max-w-6xl px-4 py-4 text-xs text-ink/75 flex flex-wrap justify-between gap-2">
           <span>© {year} {site.name} All rights reserved.</span>
           <span>501(c)(3) nonprofit · Demo build — see README before production use</span>
         </div>

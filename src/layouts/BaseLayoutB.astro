@@ -6,12 +6,13 @@
  *  - its own masthead (book wordmark, not the org logo)
  *  - its own navigation (mirrors the legacy therealityofdeath.com menu)
  *  - its own footer: brand + parent-organization credit, no org hours/phone
- *  - section-scoped accent color (Site B teal) so the two sites read differently
+ *  - a book-specific palette, coordinated with the ministry site
  *
  * When the funnel launches on its own domain these exact pages ship at the root;
  * the only change will be `base`/canonical, not the design.
  */
 import '../styles/global.css';
+import '../styles/book-site.css';
 import SeoHead from '../components/SeoHead.astro';
 import DemoReveal from '../components/DemoReveal.astro';
 import { siteB, navB } from '../data/site';
@@ -44,9 +45,9 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
     )}
     <script is:inline src="/js/demo-reveal.js"></script>
   </head>
-  <body class="min-h-screen antialiased">
+  <body class="book-site min-h-screen antialiased">
     <div id="demo-site-content" class="min-h-screen flex flex-col">
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-siteb-gold focus:text-white focus:px-4 focus:py-2 focus:font-semibold">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-siteb-gold focus:text-siteb-ink focus:px-4 focus:py-2 focus:font-semibold">
       Skip to main content
     </a>
 
@@ -82,7 +83,7 @@ const showHospice = new Date() < new Date('2026-12-01T00:00:00-07:00');
       </div>
     )}
 
-    <header class="bg-white border-b-4 border-siteb-teal">
+    <header class="book-header bg-white border-b-4 border-siteb-teal">
       <input id="rod-mobile-nav" type="checkbox" class="peer sr-only lg:hidden" />
       <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-3">
         <a href="/site-b/" class="shrink-0" aria-label={`${siteB.name} — home`}>

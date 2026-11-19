@@ -1,0 +1,67 @@
+/* Aligned With Heaven's warmer, more traditional presentation. These styles
+   are loaded only by the ministry layout, not the dedicated book site. */
+.ministry-site {
+  --color-ink: #172139;
+  --color-navy: #14233d;
+  --color-royal: #304766;
+  --color-gold: #c6a75b;
+  --color-gold-deep: #806523;
+  background: #fbf8ef;
+}
+
+.ministry-site #demo-site-content { background: #fbf8ef; }
+.ministry-header {
+  color: #172139;
+  background: #fbf8ef;
+  border-bottom: 1px solid #e5dcc7;
+}
+.ministry-header nav { font-family: Georgia, 'Times New Roman', serif; }
+.ministry-header .ministry-nav-active { color: #70551f; border-bottom: 2px solid #b59a55; }
+.ministry-hero {
+  background: linear-gradient(155deg, #0e1b32 0%, #182a48 62%, #263958 100%);
+}
+.ministry-hero h1 { letter-spacing: -0.025em; text-wrap: balance; }
+.ministry-hero p:not(:first-child) { max-width: 40rem; line-height: 1.7; }
+.ministry-hero a { border-radius: 0.2rem; }
+.ministry-hero a + a { border-color: #c6a75b; color: #f3e6bc; }
+.ministry-site main h1, .ministry-site main h2, .ministry-site main h3 {
+  letter-spacing: -0.015em;
+}
+.ministry-site main h2.font-serif { font-weight: 500; }
+.ministry-mission > div {
+  background: #f3eddf;
+  border: 0;
+  border-left: 2px solid #bca15d;
+  border-radius: 0;
+  box-shadow: none;
+}
+.ministry-about {
+  background: #f3eddf;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+.ministry-site main article {
+  border: 1px solid #c1aa70;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+.ministry-site main article img { background-color: #f4f0e6; }
+.ministry-site main article h3 { font-weight: 500; }
+.ministry-site main article a[class*="bg-navy"] {
+  background: transparent;
+  color: #14233d;
+  border: 1px solid #ad955a;
+  border-radius: 0.2rem;
+}
+.ministry-site main article a[class*="bg-navy"]:hover { background: #f3eddf; }
+.ministry-footer {
+  background: #f5f0e4;
+  color: #172139;
+  border-top: 1px solid #c2a968;
+}
+.ministry-footer a:hover { color: #70551f; }
+@media (max-width: 639px) {
+  .ministry-hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .ministry-header nav a { min-height: 44px; }
+  .ministry-mission { gap: 1rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+}

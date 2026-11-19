@@ -23,11 +23,11 @@ const latestPost = (await getCollection('posts', ({ data }) => data.status === '
   path="/"
   jsonLd={[organizationJsonLd(), websiteJsonLd()]}
 >
-  <section class="bg-navy text-white">
+  <section class="ministry-hero bg-navy text-white">
     <div class="mx-auto max-w-6xl px-4 py-12 sm:py-16 grid gap-10 md:grid-cols-2 items-center">
       <div>
         <p class="uppercase tracking-widest text-gold text-xs font-semibold">501(c)(3) nonprofit ministry</p>
-        <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight mt-3">Aligned With Heaven Inc.</h1>
+        <h1 class="font-serif text-3xl sm:text-5xl font-normal leading-tight mt-3">Aligned With Heaven Inc.</h1>
         <p class="mt-5 text-base sm:text-lg text-sky">Bringing the God of Abraham, Isaac, Jacob and His Son, Jesus — Yeshua — into the passions of people, both lost and found.</p>
         <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
           <a href="/books/" class="rounded-md bg-gold text-ink font-semibold px-5 py-3 text-center hover:bg-gold-deep hover:text-white">Explore the books</a>
@@ -40,7 +40,7 @@ const latestPost = (await getCollection('posts', ({ data }) => data.status === '
     </div>
   </section>
 
-  <section class="mx-auto max-w-6xl px-4 py-14 grid gap-8 md:grid-cols-2">
+  <section class="ministry-mission mx-auto max-w-6xl px-4 py-14 grid gap-8 md:grid-cols-2">
     <div class="bg-white rounded-xl p-6 ring-1 ring-black/5 shadow-sm">
       <h2 class="font-serif text-2xl font-bold text-navy">Mission statement</h2>
       <p class="mt-3 leading-7">ALIGNED WITH HEAVEN INC was created to bring the God of Abraham, Isaac, Jacob and His Son, Jesus, Yeshua into the passions of people, both lost and found.</p>
@@ -52,7 +52,7 @@ const latestPost = (await getCollection('posts', ({ data }) => data.status === '
   </section>
 
   <section class="mx-auto max-w-6xl px-4 pb-4">
-    <div class="bg-sky/60 rounded-xl p-6 ring-1 ring-royal/10">
+    <div class="ministry-about bg-sky/60 rounded-xl p-6 ring-1 ring-royal/10">
       <h2 class="font-serif text-2xl font-bold text-navy">About us</h2>
       <p class="mt-3 leading-7">We are a 501(c)(3) nonprofit organization focused on helping make the world a better, happier place — introducing people to Jesus, Father God and The Holy Spirit, and supplying weapons for spiritual warfare to churches, Christian groups, colleges, schools and universities, and anyone who wants to fight the good fight.</p>
       <div class="mt-6 grid gap-4 sm:grid-cols-2">

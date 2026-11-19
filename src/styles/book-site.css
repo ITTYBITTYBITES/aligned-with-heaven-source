@@ -1,0 +1,31 @@
+/* The dedicated book site keeps its own content and layouts; this palette is
+   inspired by the navy, cream, and muted gold of the supplied mockup. */
+.book-site {
+  --color-siteb-ink: #102938;
+  --color-siteb-deep: #0c2534;
+  --color-siteb-teal: #31566a;
+  --color-siteb-gold: #d1ae5d;
+  background: #fbf8ef;
+}
+.book-site #demo-site-content { background: #fbf8ef; }
+.book-header {
+  background: #fbf8ef;
+  border-bottom: 1px solid #e0d5ba;
+}
+.book-header nav { font-family: Georgia, 'Times New Roman', serif; }
+.book-header nav a[aria-current="page"] { color: #765b25; border-color: #b79b55; }
+.book-hero { background: linear-gradient(135deg, #0b2231, #123448); }
+.book-hero h1 { font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+.book-hero a { border-radius: 0.2rem; }
+.book-hero a + a { border-color: #d1ae5d; color: #f5e8c1; }
+.book-hero img { border-radius: 0.2rem; }
+.book-site main h1, .book-site main h2, .book-site main h3 { letter-spacing: -0.015em; }
+.book-site main h2.font-serif { font-weight: 500; }
+.book-learning { background: #f3eddf; border-color: #e5dbc2; }
+.book-learning li { border: 1px solid #c1aa70; border-radius: 0.2rem; box-shadow: none; }
+.book-site main article { border: 1px solid #c1aa70; border-radius: 0.25rem; box-shadow: none; }
+.book-site footer { border-top: 1px solid #b79b55; }
+@media (max-width: 639px) {
+  .book-hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); }
+  .book-header nav a { min-height: 44px; }
+}
